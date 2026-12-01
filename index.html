@@ -302,7 +302,6 @@ aside.notes{background:var(--panel);border-left:1px solid var(--line);display:gr
       <label>Prénom <input type="text" id="fPrenom" autocomplete="given-name" maxlength="80"></label>
       <label>Nom <input type="text" id="fNom" autocomplete="family-name" maxlength="80"></label>
       <label>E-mail <input type="email" id="fEmail" autocomplete="email" maxlength="200"></label>
-      <label>Fonction et entreprise <span class="opt">(facultatif)</span><input type="text" id="fFonction" autocomplete="organization-title" maxlength="200" placeholder="Ex. : responsable de production chez…"></label>
       <label class="check"><input type="checkbox" id="fAccord"><span>J’ai lu et j’accepte le <a href="contrat-beta-trs.html" target="_blank" rel="noopener">contrat de bêta-test</a> : contenu confidentiel, 3 semaines pour donner mes retours, mini-deck offert aux testeurs actifs.</span></label>
     </div>
     <div id="gCode" style="display:grid;gap:10px" hidden>
@@ -1075,7 +1074,7 @@ $('gateForm').addEventListener('submit', async e => {
       if (!t) { err.textContent = 'Ce code n’est pas reconnu. Vérifiez-le, ou inscrivez-vous avec l’onglet « Première visite ».'; return; }
       return enter(t.code, t.prenom);
     }
-    const P = { p_prenom: $('fPrenom').value.trim(), p_nom: $('fNom').value.trim(), p_email: $('fEmail').value.trim(), p_fonction: $('fFonction').value.trim(), p_accord: $('fAccord').checked };
+    const P = { p_prenom: $('fPrenom').value.trim(), p_nom: $('fNom').value.trim(), p_email: $('fEmail').value.trim(), p_fonction: '', p_accord: $('fAccord').checked };
     if (!P.p_prenom || !P.p_nom) { err.textContent = 'Indiquez votre prénom et votre nom.'; return; }
     if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(P.p_email)) { err.textContent = 'Indiquez une adresse e-mail valide.'; return; }
     if (!P.p_accord) { err.textContent = 'Cochez la case d’acceptation du contrat de bêta-test pour participer.'; return; }
