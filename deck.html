@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Mini-deck TRS</title>
+<script>
+window.__errors = [];
+window.addEventListener('error', ev => window.__errors.push('JS : ' + ev.message));
+</script>
+<style>
+html,body{margin:0;background:transparent}
+body{padding:6mm 0}
+main{display:flex;flex-wrap:wrap;gap:6mm;justify-content:center;align-items:flex-start}
+/* même format que le mini-deck : 11,5 x 17,3 cm */
+.sheet{width:115mm;height:173mm;background:#ffffff;border-radius:3mm;overflow:hidden;box-shadow:0 1px 2px rgba(7,18,70,.08),0 8px 24px rgba(7,18,70,.10)}
+.sheet img{display:block;width:100%;height:100%;object-fit:contain;-webkit-user-drag:none;user-select:none}
+</style>
+</head>
+<body>
+<main id="deck"></main>
+<script>
+// deck.html#only=trs-07 : affiche le recto et le verso de la fiche, fournis par la page parente (code du testeur)
+(async function () {
+  const P = new URLSearchParams(location.search.slice(1) + '&' + location.hash.slice(1)), id = P.get('only');
+  try {
+    const imgs = await window.parent.imagesCarte(id);
+    if (!imgs || !imgs.length) throw new Error('fiche absente : ' + id);
+    const main = document.getElementById('deck');
+    await Promise.all(imgs.map((src, k) => {
+      const sh = document.createElement('div');
+      sh.className = 'sheet'; sh.dataset.card = id; sh.dataset.name = id + '-' + String(k + 1).padStart(2, '0');
+      const im = new Image(); im.alt = (k ? 'Verso' : 'Recto') + ' de la fiche'; im.src = src;
+      sh.appendChild(im); main.appendChild(sh);
+      return im.decode().catch(() => {});
+    }));
+    window.__ready = true;
+  } catch (e) { window.__errors.push('JS : ' + e.message); }
+})();
+</script>
+</body>
+</html>
