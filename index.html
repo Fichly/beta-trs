@@ -70,8 +70,10 @@ main{display:grid;grid-template-rows:auto auto auto minmax(0,1fr);min-width:0;mi
 .annot button svg{width:16px;height:16px;flex:none}
 .annot kbd{font:600 10px var(--sans);opacity:.7}
 .swatches{display:flex;gap:6px;align-items:center}
-.swatches button{width:28px;height:28px;min-height:28px;padding:0;border-radius:50%;border:2px solid var(--panel);box-shadow:0 0 0 1px var(--line);justify-content:center}
-.swatches button[aria-pressed=true]{box-shadow:0 0 0 2px var(--ink);background:var(--c)}
+.swatches{flex-wrap:wrap}
+.swatches button{display:inline-flex;align-items:center;gap:6px;min-height:32px;padding:4px 10px 4px 6px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:600 12.5px var(--sans);cursor:pointer;white-space:nowrap}
+.swatches button i{width:16px;height:16px;border-radius:50%;background:var(--c);flex:none}
+.swatches button[aria-pressed=true]{border-color:var(--c);box-shadow:0 0 0 2px var(--c)}
 .annot .hint{font-size:12px;color:var(--muted);flex:1 1 220px;min-width:0}
 .annot .toggle{margin-left:auto}
 .annot .toggle[hidden],.tools [hidden],.progress[hidden],.helpbtn[hidden]{display:none}
@@ -84,7 +86,8 @@ main{display:grid;grid-template-rows:auto auto auto minmax(0,1fr);min-width:0;mi
 .frame{transform-origin:0 0;border:0;display:block;background:transparent;color-scheme:light}
 .overlay{position:absolute;left:0;top:0;transform-origin:0 0;pointer-events:none;overflow:visible}
 .overlay.drawing{pointer-events:auto;cursor:crosshair;touch-action:none}
-.overlay .hit{pointer-events:auto;cursor:pointer}
+.overlay .hit{pointer-events:auto;cursor:grab;touch-action:none}
+.overlay.moving{pointer-events:auto;cursor:grabbing;touch-action:none}
 .overlay.drawing .hit{pointer-events:none}
 @keyframes pulse{0%,100%{opacity:1}50%{opacity:.25}}
 .overlay .flash{animation:pulse .5s ease-in-out 3}
@@ -117,7 +120,7 @@ aside.notes{background:var(--panel);border-left:1px solid var(--line);display:gr
 .note{border:1px solid var(--line);border-radius:12px;padding:10px;display:grid;grid-template-columns:28px minmax(0,1fr);gap:4px 10px;background:var(--panel)}
 .note.sel{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
 .note.sent{opacity:.72}
-.note .pin{width:28px;height:28px;border-radius:50%;border:0;color:#ffffff;background:var(--c);font:800 12px var(--sans);cursor:pointer;display:grid;place-items:center;font-variant-numeric:tabular-nums}
+.note .pin{width:28px;height:28px;border-radius:50%;border:0;color:var(--ci,#ffffff);background:var(--c);font:800 12px var(--sans);cursor:pointer;display:grid;place-items:center;font-variant-numeric:tabular-nums}
 .note .meta{font-size:11.5px;color:var(--muted);display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center}
 .note .meta .st{font-weight:700;padding:1px 7px;border-radius:99px;color:var(--wait);background:var(--waitbg)}
 .note.sent .meta .st{color:var(--ok);background:var(--okbg)}
@@ -259,8 +262,8 @@ aside.notes{background:var(--panel);border-left:1px solid var(--line);display:gr
       <button type="button" data-tool="fleche" aria-pressed="false" title="Flèche : faites glisser depuis l’origine jusqu’à ce qu’il faut montrer (raccourci F)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M10 5h9v9"/></svg>Flèche <kbd>F</kbd></button>
       <button type="button" data-tool="crayon" aria-pressed="false" title="Crayon : dessinez à main levée (raccourci D)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l4-1 11-11-3-3L5 16z"/></svg>Crayon <kbd>D</kbd></button>
     </div>
-    <div class="swatches" id="swatches" role="group" aria-label="Couleur"></div>
-    <span class="hint" id="hint">Choisissez un outil, puis cliquez ou tracez sur la carte. Chaque annotation demande un commentaire.</span>
+    <div class="swatches" id="swatches" role="group" aria-label="Sens de l’annotation"></div>
+    <span class="hint" id="hint">Choisissez un outil et une couleur (rouge : à changer, jaune : je n’ai pas compris, vert : c’est bien), puis cliquez ou tracez sur la carte. Mal placée ? Sans outil choisi, faites glisser l’annotation.</span>
     <button type="button" class="toggle" id="toggleNotes" aria-pressed="true">Mes commentaires <span id="openCount" class="cnt" hidden></span></button>
   </div>
   <div class="workspace" id="workspace">
@@ -483,7 +486,9 @@ $('whole').addEventListener('click', () => { current = null; renderList(); show(
    Une annotation : { id, deck, card, page: 'aic-14-01', type, geo (coordonnées 0 à 1 dans la page), text, color,
                       status: 'brouillon' | 'envoye', createdAt, sentAt }
    ========================================================= */
-const COLORS = [['#e5484d', 'Rouge'], ['#2563eb', 'Bleu'], ['#16a34a', 'Vert']];
+const COLORS = [['#e5484d', 'À changer'], ['#e8a500', 'Pas compris'], ['#16a34a', 'C’est bien']];   // code couleur : rouge = à changer, jaune = je n’ai pas compris, vert = c’est bien
+const JAUNE = '#e8a500', inkOn = c => (c === JAUNE ? '#231f20' : '#ffffff');   // chiffre lisible sur la pastille jaune
+const sensOf = c => { const k = COLORS.find(x => x[0] === c); return k ? k[1] : ''; };
 const TOUCH = matchMedia('(pointer:coarse)').matches;   // écran tactile : l'outil se désactive après chaque commentaire (le doigt peut à nouveau faire défiler)
 const TYPES = { note: 'Note', cercle: 'Entouré', fleche: 'Flèche', crayon: 'Crayon' };
 let KEY = 'fichly-annotations-' + CONF.source;   // en bêta, complété par le code du testeur : chacun ne voit que ses commentaires
@@ -518,9 +523,12 @@ function makeOverlay() {
   overlay.setAttribute('viewBox', `0 0 ${w} ${h}`);
   $('stage').insertBefore(overlay, frame.nextSibling);
   overlay.addEventListener('pointerdown', onDown);
+  overlay.addEventListener('pointerdown', startMove);
   overlay.addEventListener('pointermove', onMove);
+  overlay.addEventListener('pointermove', doMove);
   overlay.addEventListener('pointerup', onUp);
-  overlay.addEventListener('pointercancel', () => { if (drawing && drawing.live) { drawing = null; renderOverlay(); } });
+  overlay.addEventListener('pointerup', () => endMove(false));
+  overlay.addEventListener('pointercancel', () => { endMove(true); if (drawing && drawing.live) { drawing = null; renderOverlay(); } });
   overlay.addEventListener('click', e => { const g = e.target.closest('[data-ann]'); if (g) selectAnn(g.dataset.ann); });
   renderOverlay();
 }
@@ -565,6 +573,41 @@ function onUp() {
     d.geo = { pts };
   } else d.geo = { x1: A[0], y1: A[1], x2: B[0], y2: B[1] };
   openComposer(); renderOverlay();
+}
+
+// Déplacer une annotation déjà posée : sans outil choisi, on la fait glisser (souris ou doigt) ; la forme garde sa taille
+let moving = null;
+function startMove(e) {
+  if (tool || drawing || moving) return;
+  const g = e.target.closest && e.target.closest('[data-ann]'); if (!g) return;
+  const a = ANN.find(x => x.id === g.dataset.ann), s = a && sheetOf(a.page); if (!s) return;
+  e.preventDefault();
+  const geo0 = JSON.parse(JSON.stringify(a.geo || {}));
+  const xs = a.type === 'note' ? [geo0.x] : a.type === 'crayon' ? (geo0.pts || []).map(p => p[0]) : [geo0.x1, geo0.x2];
+  const ys = a.type === 'note' ? [geo0.y] : a.type === 'crayon' ? (geo0.pts || []).map(p => p[1]) : [geo0.y1, geo0.y2];
+  moving = { a, s, p0: framePoint(e), geo0, moved: false, box: [Math.min(...xs), Math.max(...xs), Math.min(...ys), Math.max(...ys)] };
+  overlay.classList.add('moving');
+  try { overlay.setPointerCapture(e.pointerId); } catch (err) {}
+}
+function doMove(e) {
+  const m = moving; if (!m) return;
+  const p = framePoint(e), dxp = p[0] - m.p0[0], dyp = p[1] - m.p0[1];
+  if (!m.moved && Math.hypot(dxp, dyp) * zoomVal() < 5) return;   // un simple clic reste un clic (sélection)
+  m.moved = true;
+  const dx = Math.max(-0.1 - m.box[0], Math.min(1.1 - m.box[1], dxp / m.s.w)), dy = Math.max(-0.1 - m.box[2], Math.min(1.1 - m.box[3], dyp / m.s.h));
+  const g = m.geo0, X = v => r3(v + dx), Y = v => r3(v + dy);
+  m.a.geo = m.a.type === 'note' ? { x: X(g.x), y: Y(g.y) } : m.a.type === 'crayon' ? { pts: (g.pts || []).map(q => [X(q[0]), Y(q[1])]) } : { x1: X(g.x1), y1: Y(g.y1), x2: X(g.x2), y2: Y(g.y2) };
+  renderOverlay(); placeComposer();
+}
+function endMove(cancel) {
+  const m = moving; if (!m) return;
+  moving = null; overlay.classList.remove('moving');
+  if (!m.moved) return;
+  if (cancel) { m.a.geo = m.geo0; renderOverlay(); placeComposer(); return; }
+  m.a.status = 'brouillon'; delete m.a.sentAt;
+  selected = m.a.id;
+  setStatus('Annotation déplacée.');
+  persist();
 }
 
 // Dessin des annotations (coordonnées du document de la carte ; épaisseurs corrigées du zoom)
@@ -615,7 +658,7 @@ function renderOverlay() {
       out += shapeSvg(a.type, a.geo || {}, s, 'transparent', z / 4);   // zone cliquable plus large
     }
     out += `<circle cx="${ax}" cy="${ay}" r="${r}" fill="${col}" stroke="#ffffff" stroke-width="${2 / z}"/>`;
-    out += `<text x="${ax}" y="${ay}" dy=".35em" text-anchor="middle" fill="#ffffff" font-family="Poppins,sans-serif" font-weight="800" font-size="${12 / z}">${nums[a.id]}</text></g>`;
+    out += `<text x="${ax}" y="${ay}" dy=".35em" text-anchor="middle" fill="${inkOn(col)}" font-family="Poppins,sans-serif" font-weight="800" font-size="${12 / z}">${nums[a.id]}</text></g>`;
   });
   if (drawing) {
     const s = drawing.sheet, geo = drawing.geo || (drawing.type === 'crayon' ? { pts: drawing.pts } : drawing.type === 'cercle' ? { x1: drawing.lo[0], y1: drawing.lo[1], x2: drawing.hi[0], y2: drawing.hi[1] } : { x1: drawing.a[0], y1: drawing.a[1], x2: drawing.b[0], y2: drawing.b[1] });
@@ -701,12 +744,12 @@ function renderNotes() {
     const li = document.createElement('li');
     li.className = 'note' + (a.id === selected ? ' sel' : '');
     li.dataset.id = a.id;
-    li.style.setProperty('--c', a.color || COLORS[0][0]);
+    li.style.setProperty('--c', a.color || COLORS[0][0]); li.style.setProperty('--ci', inkOn(a.color || COLORS[0][0]));
     li.innerHTML = `<button type="button" class="pin" data-a="go"></button><div class="meta"><span class="where"></span><span class="st"></span></div><p class="txt"></p>
       <div class="acts"><button type="button" class="btn" data-a="edit">Modifier</button><button type="button" class="btn" data-a="del">Supprimer</button></div>`;
     li.querySelector('.pin').textContent = nums[a.id];
     li.querySelector('.pin').setAttribute('aria-label', `Montrer l’annotation ${nums[a.id]} sur la carte`);
-    li.querySelector('.where').textContent = `${current ? '' : `N°${r.num} ${r.name} · `}${pageLabel(a)} · ${TYPES[a.type] || a.type}`;
+    li.querySelector('.where').textContent = `${current ? '' : `N°${r.num} ${r.name} · `}${pageLabel(a)} · ${TYPES[a.type] || a.type}${sensOf(a.color) ? ' · ' + sensOf(a.color) : ''}`;
     const st = syncState(a); li.querySelector('.st').textContent = st === 'ok' ? 'enregistré' : st === 'ko' ? 'non enregistré' : 'enregistrement…'; li.querySelector('.st').classList.add(st);
     const t = li.querySelector('.txt');
     if (a.text) t.textContent = a.text; else { t.textContent = 'Commentaire manquant : cliquez sur Modifier.'; t.classList.add('vide'); }
@@ -804,7 +847,7 @@ function setTool(t) {
   renderOverlay();
 }
 document.querySelectorAll('[data-tool]').forEach(b => b.addEventListener('click', () => setTool(tool === b.dataset.tool ? null : b.dataset.tool)));
-$('swatches').innerHTML = COLORS.map(([c, n]) => `<button type="button" data-c="${c}" style="background:${c};--c:${c}" aria-pressed="${c === color}" aria-label="Couleur ${n}" title="${n}"></button>`).join('');
+$('swatches').innerHTML = COLORS.map(([c, n]) => `<button type="button" data-c="${c}" style="--c:${c}" aria-pressed="${c === color}" title="${n}"><i aria-hidden="true"></i>${n}</button>`).join('');
 $('swatches').addEventListener('click', e => {
   const b = e.target.closest('[data-c]'); if (!b) return;
   color = b.dataset.c;

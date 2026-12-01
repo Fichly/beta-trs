@@ -293,6 +293,7 @@ function setDecisions(d) {   // décisions enregistrées ; les écritures en cou
 const FAMC = { 10: '#3c4399', 11: '#5ea6dd', 12: '#80ae66', 13: '#f3cb46', 14: '#e1902c', 15: '#ea7773', 0: '#3d449b', 1: '#e6b839', 2: '#75bec0', 3: '#8cc978', 4: '#f16969', 5: '#aa76b2', 6: '#74a3d6' };
 const COLORS = ['#e5484d', '#2563eb', '#16a34a'];
 const TYPES = { n: 'note', c: 'cercle', f: 'fleche', d: 'crayon' };
+const SENS = { '#e5484d': 'à changer', '#e8a500': 'pas compris', '#16a34a': 'c’est bien' };
 const TLABEL = { note: 'Note', cercle: 'Zone entourée', fleche: 'Flèche', crayon: 'Tracé', general: 'Remarque générale' };
 const STATUTS = [['retenu', 'Retenir'], ['ecarte', 'Écarter'], ['a-revoir', 'À revoir']];
 // Repère automatique et approximatif (mots-clés), affiché dans le résumé pour prioriser la lecture : jamais une vérité.
@@ -623,7 +624,7 @@ function renderResume() {
       const meta = document.createElement('div'); meta.className = 'meta';
       const nom = document.createElement('b'); nom.textContent = W.name; if (!W.known) nom.classList.add('inconnu'); meta.appendChild(nom);
       const when = document.createElement('span'); when.textContent = f.date ? new Date(f.date).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' }) : ''; meta.appendChild(when);
-      const what = document.createElement('span'); what.textContent = f.card ? `${f.pageNo === 1 ? 'recto' : f.pageNo === 2 ? 'verso' : 'page ' + f.pageNo} · ${TLABEL[f.type]}` : TLABEL.general; meta.appendChild(what);
+      const what = document.createElement('span'); what.textContent = f.card ? `${f.pageNo === 1 ? 'recto' : f.pageNo === 2 ? 'verso' : 'page ' + f.pageNo} · ${TLABEL[f.type]}${SENS[f.color] ? ' · ' + SENS[f.color] : ''}` : TLABEL.general; meta.appendChild(what);
       const stSpan = document.createElement('span'); stSpan.className = 'st ' + st; stSpan.textContent = stLabel[st]; meta.appendChild(stSpan);
       right.appendChild(meta);
       const p = document.createElement('p'); p.style.margin = '0'; p.style.whiteSpace = 'pre-wrap'; p.style.overflowWrap = 'anywhere'; p.textContent = f.text; right.appendChild(p);
@@ -994,7 +995,7 @@ function renderList() {
     if (!W.known) el.querySelector('.who b').classList.add('inconnu');
     el.querySelector('.role').textContent = W.role || '';
     el.querySelector('.when').textContent = f.date ? new Date(f.date).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' }) : '';
-    el.querySelector('.what').textContent = f.card ? `${f.pageNo === 1 ? 'recto' : f.pageNo === 2 ? 'verso' : 'page ' + f.pageNo} · ${TLABEL[f.type]}` : TLABEL.general;
+    el.querySelector('.what').textContent = f.card ? `${f.pageNo === 1 ? 'recto' : f.pageNo === 2 ? 'verso' : 'page ' + f.pageNo} · ${TLABEL[f.type]}${SENS[f.color] ? ' · ' + SENS[f.color] : ''}` : TLABEL.general;
     el.querySelector('.txt').textContent = f.text;
     const ta = el.querySelector('textarea'); ta.value = formOf(f);
     let t = null;
@@ -1056,7 +1057,7 @@ function where(f) {
   return `${quoi} ${pos} de la page (${zone})`;
 }
 let PSEUDO = {};   // dans le prompt, les testeurs sont désignés par un numéro (pas de nom ni d'e-mail)
-const quote = f => { const W = who(f), r = f.code ? regOf(f) : null; return `« ${f.text.replace(/\s+/g, ' ').trim()} » (testeur ${PSEUDO[f.code || f.sid] || '?'}${r && r.fonction ? ', ' + r.fonction : W.role ? ', ' + W.role : ''})`; };
+const quote = f => { const W = who(f), r = f.code ? regOf(f) : null; return `${SENS[f.color] ? '[' + SENS[f.color] + '] ' : ''}« ${f.text.replace(/\s+/g, ' ').trim()} » (testeur ${PSEUDO[f.code || f.sid] || '?'}${r && r.fonction ? ', ' + r.fonction : W.role ? ', ' + W.role : ''})`; };
 function buildPrompt(seule) {   // seule : id d'une fiche (fichier .md de cette fiche) ; sinon tout le deck
   const kept = FB.filter(f => statutOf(f) === 'retenu' && (!seule || f.card === seule));
   if (!kept.length) return null;
