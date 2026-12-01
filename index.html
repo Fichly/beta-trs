@@ -576,7 +576,7 @@ function onUp() {
 }
 
 // Déplacer une annotation déjà posée : sans outil choisi, on la fait glisser (souris ou doigt) ; la forme garde sa taille
-let moving = null;
+let moving = null, flashId = null;   // flashId : annotation qui clignote une seule fois (clic sur un commentaire de la liste)
 function startMove(e) {
   if (tool || drawing || moving) return;
   const g = e.target.closest && e.target.closest('[data-ann]'); if (!g) return;
@@ -650,7 +650,7 @@ function renderOverlay() {
   let out = '';
   ANN.forEach(a => {
     const s = sheetOf(a.page); if (!s || !visible(a)) return;
-    const col = a.color || COLORS[0][0], sent = a.status === 'envoye', sel = a.id === selected;
+    const col = a.color || COLORS[0][0], sent = a.status === 'envoye', sel = a.id === flashId;
     const [ax, ay] = anchorOf(a, s), r = 12 / z;
     out += `<g data-ann="${esc(a.id)}" class="hit${sel ? ' flash' : ''}" opacity="${sent ? .45 : 1}">`;
     if (a.type !== 'note') {
@@ -775,7 +775,7 @@ function selectAnn(id) {
 function goTo(a) {
   return new Promise(res => {
     const reveal = () => {
-      selected = a.id; renderOverlay(); renderNotes();
+      selected = a.id; flashId = a.id; renderOverlay(); renderNotes(); flashId = null;   // repère bref, sans clignoter à chaque rafraîchissement
       const s = sheetOf(a.page); if (!s) return res();
       const [x, y] = anchorOf(a, s), z = zoomVal(), st = $('stage');
       st.scrollTo({ left: Math.max(0, x * z - st.clientWidth / 2), top: Math.max(0, y * z - st.clientHeight / 2), behavior: 'smooth' });
