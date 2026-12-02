@@ -1105,7 +1105,7 @@ function buildPrompt(seule) {   // seule : id d'une fiche (fichier .md de cette 
   }
   L.push('## Après les modifications', '');
   L.push('A. Réimprime le PDF du mini-deck TRS et vérifie chaque fiche modifiée : aucun chevauchement, aucun texte sous 8 pt.');
-  L.push('B. Garde le même nombre de pages, dans le même ordre (fiche N = pages 2N-1 et 2N) : les commentaires des testeurs y sont rattachés.');
+  L.push('B. Chaque fiche occupe deux pages (recto, verso). Si l’ordre des fiches change ou qu’une fiche est ajoutée ou retirée, mets à jour sources/trs/fiches.json (une fiche garde toujours son identifiant : les commentaires des testeurs y sont rattachés).');
   L.push('C. Ne mets pas à jour la bêta en ligne sans mon accord. Quand je te le demande : node tools/publier-trs.js <PDF> (pages et PDF servis aux testeurs TRS).');
   L.push('D. Réponds-moi point par point (P1, P2…) : ce qui a été changé, ou pourquoi un point n’a pas pu l’être.');
   return { text: L.join('\n'), points: n, kept: kept.length, sansForm };

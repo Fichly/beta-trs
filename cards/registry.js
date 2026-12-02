@@ -52,24 +52,24 @@ const REG = {
   ],
   "kind": "image"
  },
- "trs-05": {
+ "trs-28": {
   "deck": "trs",
   "order": 5,
   "num": 5,
-  "name": "Pourquoi le TRS ?",
-  "fam": 11,
-  "section": "TRS · Comprendre",
+  "name": "La liste de lancement",
+  "fam": 10,
+  "section": "TRS · Introduction",
   "pages": [
    9,
    10
   ],
   "kind": "image"
  },
- "trs-06": {
+ "trs-05": {
   "deck": "trs",
   "order": 6,
   "num": 6,
-  "name": "La décomposition des temps",
+  "name": "Pourquoi le TRS ?",
   "fam": 11,
   "section": "TRS · Comprendre",
   "pages": [
@@ -78,11 +78,11 @@ const REG = {
   ],
   "kind": "image"
  },
- "trs-07": {
+ "trs-06": {
   "deck": "trs",
   "order": 7,
   "num": 7,
-  "name": "Les 3 taux",
+  "name": "La décomposition des temps",
   "fam": 11,
   "section": "TRS · Comprendre",
   "pages": [
@@ -91,11 +91,11 @@ const REG = {
   ],
   "kind": "image"
  },
- "trs-08": {
+ "trs-07": {
   "deck": "trs",
   "order": 8,
   "num": 8,
-  "name": "Les 6 grandes pertes",
+  "name": "Les 3 taux",
   "fam": 11,
   "section": "TRS · Comprendre",
   "pages": [
@@ -104,11 +104,11 @@ const REG = {
   ],
   "kind": "image"
  },
- "trs-09": {
+ "trs-08": {
   "deck": "trs",
   "order": 9,
   "num": 9,
-  "name": "TRS, TRG, TRE",
+  "name": "Les 6 grandes pertes",
   "fam": 11,
   "section": "TRS · Comprendre",
   "pages": [
@@ -117,11 +117,11 @@ const REG = {
   ],
   "kind": "image"
  },
- "trs-10": {
+ "trs-09": {
   "deck": "trs",
   "order": 10,
   "num": 10,
-  "name": "Exercice complet",
+  "name": "TRS, TRG, TRE",
   "fam": 11,
   "section": "TRS · Comprendre",
   "pages": [
@@ -130,11 +130,11 @@ const REG = {
   ],
   "kind": "image"
  },
- "trs-11": {
+ "trs-10": {
   "deck": "trs",
   "order": 11,
   "num": 11,
-  "name": "On peut tricher avec le TRS",
+  "name": "Exercice complet",
   "fam": 11,
   "section": "TRS · Comprendre",
   "pages": [
@@ -143,11 +143,11 @@ const REG = {
   ],
   "kind": "image"
  },
- "trs-12": {
+ "trs-11": {
   "deck": "trs",
   "order": 12,
   "num": 12,
-  "name": "Ne jamais faire la moyenne",
+  "name": "On peut tricher avec le TRS",
   "fam": 11,
   "section": "TRS · Comprendre",
   "pages": [
@@ -156,11 +156,11 @@ const REG = {
   ],
   "kind": "image"
  },
- "trs-13": {
+ "trs-12": {
   "deck": "trs",
   "order": 13,
   "num": 13,
-  "name": "Se comparer à soi-même",
+  "name": "Ne jamais faire la moyenne",
   "fam": 11,
   "section": "TRS · Comprendre",
   "pages": [
@@ -169,39 +169,39 @@ const REG = {
   ],
   "kind": "image"
  },
- "trs-14": {
+ "trs-13": {
   "deck": "trs",
   "order": 14,
   "num": 14,
-  "name": "Le papier",
-  "fam": 12,
-  "section": "TRS · Mesurer",
+  "name": "Se comparer à soi-même",
+  "fam": 11,
+  "section": "TRS · Comprendre",
   "pages": [
    27,
    28
   ],
   "kind": "image"
  },
- "trs-15": {
+ "trs-30": {
   "deck": "trs",
   "order": 15,
   "num": 15,
-  "name": "Automatique ou semi-automatique",
-  "fam": 12,
-  "section": "TRS · Mesurer",
+  "name": "Vos règles de calcul",
+  "fam": 11,
+  "section": "TRS · Comprendre",
   "pages": [
    29,
    30
   ],
   "kind": "image"
  },
- "trs-16": {
+ "trs-27": {
   "deck": "trs",
   "order": 16,
   "num": 16,
-  "name": "Comparatif des 3 méthodes",
+  "name": "Justifier le projet",
   "fam": 12,
-  "section": "TRS · Mesurer",
+  "section": "TRS · Lancer",
   "pages": [
    31,
    32
@@ -213,8 +213,8 @@ const REG = {
   "order": 17,
   "num": 17,
   "name": "Le TRS n’est pas du flicage",
-  "fam": 13,
-  "section": "TRS · Déployer",
+  "fam": 12,
+  "section": "TRS · Lancer",
   "pages": [
    33,
    34
@@ -226,8 +226,8 @@ const REG = {
   "order": 18,
   "num": 18,
   "name": "Le référent TRS",
-  "fam": 13,
-  "section": "TRS · Déployer",
+  "fam": 12,
+  "section": "TRS · Lancer",
   "pages": [
    35,
    36
@@ -239,84 +239,84 @@ const REG = {
   "order": 19,
   "num": 19,
   "name": "Le projet pilote",
-  "fam": 13,
-  "section": "TRS · Déployer",
+  "fam": 12,
+  "section": "TRS · Lancer",
   "pages": [
    37,
    38
   ],
   "kind": "image"
  },
- "trs-20": {
+ "trs-14": {
   "deck": "trs",
   "order": 20,
   "num": 20,
-  "name": "La liste des causes d’arrêt",
+  "name": "Le papier",
   "fam": 13,
-  "section": "TRS · Déployer",
+  "section": "TRS · Mesurer",
   "pages": [
    39,
    40
   ],
   "kind": "image"
  },
- "trs-21": {
+ "trs-15": {
   "deck": "trs",
   "order": 21,
   "num": 21,
-  "name": "Former les équipes",
+  "name": "Automatique ou semi-automatique",
   "fam": 13,
-  "section": "TRS · Déployer",
+  "section": "TRS · Mesurer",
   "pages": [
    41,
    42
   ],
   "kind": "image"
  },
- "trs-22": {
+ "trs-16": {
   "deck": "trs",
   "order": 22,
   "num": 22,
-  "name": "Les rituels",
+  "name": "Comparatif des 3 méthodes",
   "fam": 13,
-  "section": "TRS · Déployer",
+  "section": "TRS · Mesurer",
   "pages": [
    43,
    44
   ],
   "kind": "image"
  },
- "trs-23": {
+ "trs-20": {
   "deck": "trs",
   "order": 23,
   "num": 23,
-  "name": "Du pilote au site",
+  "name": "La liste des causes d’arrêt",
   "fam": 13,
-  "section": "TRS · Déployer",
+  "section": "TRS · Mesurer",
   "pages": [
    45,
    46
   ],
   "kind": "image"
  },
- "trs-24": {
+ "trs-21": {
   "deck": "trs",
   "order": 24,
   "num": 24,
-  "name": "Le Pareto des arrêts",
-  "fam": 14,
-  "section": "TRS · Analyser et agir",
+  "name": "Former les équipes",
+  "fam": 13,
+  "section": "TRS · Mesurer",
   "pages": [
    47,
    48
   ],
   "kind": "image"
  },
- "trs-25": {
+ "trs-22": {
   "deck": "trs",
   "order": 25,
   "num": 25,
-  "name": "Du TRS au chantier",
+  "name": "Les rituels",
   "fam": 14,
   "section": "TRS · Analyser et agir",
   "pages": [
@@ -325,11 +325,11 @@ const REG = {
   ],
   "kind": "image"
  },
- "trs-26": {
+ "trs-24": {
   "deck": "trs",
   "order": 26,
   "num": 26,
-  "name": "3 mois après",
+  "name": "Le Pareto des arrêts",
   "fam": 14,
   "section": "TRS · Analyser et agir",
   "pages": [
@@ -338,42 +338,55 @@ const REG = {
   ],
   "kind": "image"
  },
- "trs-27": {
+ "trs-25": {
   "deck": "trs",
   "order": 27,
   "num": 27,
-  "name": "Justifier le projet",
-  "fam": 15,
-  "section": "TRS · Annexe",
+  "name": "Du TRS au chantier",
+  "fam": 14,
+  "section": "TRS · Analyser et agir",
   "pages": [
    53,
    54
   ],
   "kind": "image"
  },
- "trs-28": {
+ "trs-23": {
   "deck": "trs",
   "order": 28,
   "num": 28,
-  "name": "La liste de lancement",
-  "fam": 15,
-  "section": "TRS · Annexe",
+  "name": "Du pilote au site",
+  "fam": 14,
+  "section": "TRS · Analyser et agir",
   "pages": [
    55,
    56
   ],
   "kind": "image"
  },
- "trs-29": {
+ "trs-26": {
   "deck": "trs",
   "order": 29,
   "num": 29,
+  "name": "3 mois après",
+  "fam": 14,
+  "section": "TRS · Analyser et agir",
+  "pages": [
+   57,
+   58
+  ],
+  "kind": "image"
+ },
+ "trs-29": {
+  "deck": "trs",
+  "order": 30,
+  "num": 30,
   "name": "La FAQ du TRS",
   "fam": 15,
   "section": "TRS · Annexe",
   "pages": [
-   57,
-   58
+   59,
+   60
   ],
   "kind": "image"
  }
