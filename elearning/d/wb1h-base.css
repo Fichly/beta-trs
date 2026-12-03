@@ -1,0 +1,121 @@
+/* =====================================================================
+   Socle des « déclics » de la White Belt (exercices interactifs), limité à .wb-declic.
+   Repris de la White Belt Lean en 1 h (assets/fichly.css, charte V2, thème clair) : couleurs, boutons,
+   étiquettes VA/NVAO/NVA, encadrés et corrections. Rien ne s'applique en dehors de la zone du déclic.
+   Les styles propres à chaque déclic sont dans chN.css et paires.css (classes préfixées d1-, dp-…).
+   ===================================================================== */
+.wb-declic {
+  /* Sept couleurs × trois nuances (forte / moyenne / claire) */
+  --bf: #3c4399;  --bf-m: #afbaef; --bf-c: #f0f3ff;   /* bleu Fichly */
+  --vf: #80ae66;  --vm: #c3e0b4;   --vc: #edf7e7;     /* vert : à faire */
+  --rf: #ea7773;  --rm: #ffc5c1;   --rc: #ffefee;     /* rouge : à éviter */
+  --jf: #f3cb46;  --jm: #ffe79e;   --jc: #fbf3dd;     /* jaune : à retenir */
+  --bcf: #5ea6dd; --bcm: #b1dcfe;  --bcc: #eaf5ff;    /* bleu clair */
+  --of: #e1902c;  --om: #fecb98;   --oc: #fff1e3;     /* orange */
+  --vif: #b88bc4; --vim: #e7caee;  --vic: #faeffd;    /* violet */
+  /* Ligne des séquences (sans parcours) : les sept couleurs, toutes égales, dans l'ordre */
+  --seq: linear-gradient(90deg, var(--bf) 0 14.2857%, var(--bcf) 0 28.5714%, var(--vf) 0 42.8571%, var(--jf) 0 57.1429%, var(--of) 0 71.4286%, var(--rf) 0 85.7143%, var(--vif) 0);
+  --white: #ffffff;          /* bloc blanc posé dans un encart (données, dessins) */
+  --line-strong: #cfcbcb;    /* trait neutre marqué (gris chaud tiré de l'encre) */
+  --line-ui: #8a8485;        /* contour d'un champ ou d'une place vide : 3,4:1 sur le blanc cassé (WCAG 1.4.11) */
+  --pill: 999px;
+  /* Pictos d'étiquette (14 px dans une pastille de 24 px en nuance moyenne, trait encre) */
+  --pic-q: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='12' fill='%23afbaef'/%3E%3Cg fill='none' stroke='%23231f20' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9.6 9.6a2.5 2.5 0 1 1 3.4 2.3c-.6.3-1 .8-1 1.5v.3'/%3E%3Cpath d='M12 16.9v.1'/%3E%3C/g%3E%3C/svg%3E");
+  --pic-star: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='12' fill='%23ffe79e'/%3E%3Cg fill='none' stroke='%23231f20' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 6.6l1.7 3.4 3.7.5-2.7 2.6.7 3.7L12 15l-3.4 1.8.7-3.7-2.7-2.6 3.7-.5z'/%3E%3C/g%3E%3C/svg%3E");
+  --pic-ok: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='12' fill='%23c3e0b4'/%3E%3Cg fill='none' stroke='%23231f20' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7.6 12.4l3 3 5.8-6.4'/%3E%3C/g%3E%3C/svg%3E");
+  --pic-x: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='12' fill='%23ffc5c1'/%3E%3Cg fill='none' stroke='%23231f20' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8.6 8.6l6.8 6.8M15.4 8.6l-6.8 6.8'/%3E%3C/g%3E%3C/svg%3E");
+  --pic-plus: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='12' fill='%23afbaef'/%3E%3Cg fill='none' stroke='%23231f20' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 7.6v8.8M7.6 12h8.8'/%3E%3C/g%3E%3C/svg%3E");
+
+  /* Marque (anciens noms, valeurs de la charte) */
+  --navy: #231f20;           /* titres : encre */
+  --blue: #3c4399;           /* bleu Fichly : contours au survol, états actifs (jamais pour du texte) */
+  /* Couleurs des fiches → les couleurs fortes de la charte (turquoise, brun et citron retirés) */
+  --f-rouge: #ea7773; --f-jaune: #f3cb46; --f-bleu-clair: #5ea6dd; --f-turquoise: #5ea6dd; --f-violet: #b88bc4;
+  --f-vert: #80ae66; --f-citron: #f3cb46; --f-brun: #e1902c; --f-bleu-logo: #3c4399;
+  --on-fill: #231f20;        /* texte posé sur une couleur : toujours l'encre */
+  /* Texte posé sur la nuance forte de chaque couleur : blanc seulement sur le bleu Fichly */
+  --bf-on: #ffffff; --vf-on: #231f20; --rf-on: #231f20; --jf-on: #231f20; --bcf-on: #231f20; --of-on: #231f20; --vif-on: #231f20;
+  /* Couleur du module (forte, moyenne, claire) : chStyle() d'app.js ; bleu Fichly par défaut */
+  --module: var(--bf); --on-module: var(--bf-on); --module-m: var(--bf-m); --module-c: var(--bf-c);
+
+  --paper: #f9f8f8;          /* blanc cassé : fond par défaut (texturé sur la page) */
+  --ink: #231f20;            /* encre : tout le texte et les icônes */
+  --brand: #3c4399;          /* liens */
+  --brand-fill: #3c4399;     /* aplats bleu Fichly, texte blanc */
+  --brand-soft: #f0f3ff;     /* bleu Fichly clair */
+  --on-brand: #ffffff;
+  --soft: #231f20;           /* plus de texte gris : la hiérarchie passe par la taille et le gras */
+  --line: #e3e0e0;           /* trait neutre de 1 px */
+  --lane: #ffffff;           /* bloc posé dans un encart */
+  --card: #f9f8f8;           /* bloc uni sur le fond texturé */
+  --hero: #f0f3ff;
+  --header: #f9f8f8;
+  --btn: #3c4399; --btn-hover: #3c4399; --btn-ink: #ffffff;
+  --dark-bar: #3c4399; --dark-bar-ink: #ffffff; --dark-bar-soft: #ffffff;
+  --va: #80ae66;             /* VA, à faire : vert */
+  --nvao: #f3cb46;           /* NVAO : jaune */
+  --nva: #ea7773;            /* NVA, à éviter : rouge */
+  /* États : fond clair ; --ok, --warn, --bad = couleur forte, pour les traits, contours et aplats
+     (le texte reste en encre : voir les règles « color »). */
+  --ok-bg: #edf7e7;   --ok: #80ae66;
+  --warn-bg: #fbf3dd; --warn: #f3cb46;
+  --bad-bg: #ffefee;  --bad: #ea7773;
+  --clair-bg: #f0f3ff; --resume-bg: #faeffd;
+  --focus: #3c4399;
+  --shadow: none;
+  --shadow-hover: none;
+  --band: var(--seq);
+  --band-modules: var(--seq);
+  --radius: 12px;
+  --radius-sm: 8px;
+  --title: "Inter", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --body: "Inter", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  
+  position: relative; min-width: 0; min-height: 140px; padding: 16px; background: var(--card);
+  border: 1px solid var(--module); border-top: 6px solid var(--module); border-radius: var(--radius);
+  color: var(--ink); font-family: var(--body); line-height: 1.5;
+}
+.wb-declic:focus { outline: none; }
+.wb-declic *, .wb-declic *::before, .wb-declic *::after { box-sizing: border-box; }
+.wb-declic button { font: inherit; color: inherit; }
+/* Neutralise les styles de la plateforme qui portent le même nom */
+.wb-declic .btn, .wb-declic .tag { background: none; border: 0; box-shadow: none; transform: none; filter: none; text-transform: none; letter-spacing: normal; }
+.wb-declic .btn { background: var(--btn); color: var(--btn-ink); border: 1px solid var(--btn); }
+.wb-declic .small { font-size: .9rem; }
+.wb-declic .callout { --cf: var(--bf); --cm: var(--bf-m); --cc: var(--bf-c); --pic: var(--pic-q); position: relative; border-radius: var(--radius); padding: 16px; margin: 16px 0; border: 1px solid var(--cf); background: var(--cc); color: var(--ink); }
+.wb-declic .callout::before { display: inline-flex; align-items: center; min-height: 32px; padding: 4px 16px 4px 36px; margin-bottom: 8px; border-radius: var(--pill); border: 1px solid var(--cf); background: var(--pic) 4px center / 24px 24px no-repeat, var(--white); font: 700 .76rem/1.3 var(--title); letter-spacing: .06em; text-transform: uppercase; color: var(--ink); }
+.wb-declic .callout > :last-child { margin-bottom: 0; }
+.wb-declic .callout ul { margin: 0; padding-left: 1.2em; }
+.wb-declic .callout li + li { margin-top: 6px; }
+.wb-declic .callout.clair { --cf: var(--bf); --cm: var(--bf-m); --cc: var(--bf-c); --pic: var(--pic-q); }
+.wb-declic .callout.clair::before { content: "En clair"; }
+.wb-declic .callout.retenir { --cf: var(--jf); --cm: var(--jm); --cc: var(--jc); --pic: var(--pic-star); }
+.wb-declic .callout.retenir::before { content: "À retenir"; }
+.wb-declic .callout.attention { --cf: var(--rf); --cm: var(--rm); --cc: var(--rc); --pic: var(--pic-x); }
+.wb-declic .callout.attention::before { content: "Attention"; }
+.wb-declic .callout.defi { --cf: var(--vf); --cm: var(--vm); --cc: var(--vc); --pic: var(--pic-ok); }
+.wb-declic .callout.defi::before { content: "Défi terrain"; }
+.wb-declic .callout.resume { --cf: var(--vif); --cm: var(--vim); --cc: var(--vic); --pic: var(--pic-plus); }
+.wb-declic .callout.resume::before { content: "En résumé"; }
+.wb-declic .callout[data-label]::before { content: attr(data-label); }
+.wb-declic .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 12px 24px; border-radius: var(--pill); border: 1px solid var(--btn); font: 700 .98rem/1.2 var(--title); text-decoration: none; cursor: pointer; text-align: center; background: var(--btn); color: var(--btn-ink); transition: box-shadow .15s ease; }
+.wb-declic .btn:hover { box-shadow: 0 0 0 4px var(--bf-m); }
+.wb-declic .btn.ghost { background: var(--card); color: var(--ink); border-color: var(--line-ui); }
+.wb-declic .btn.ghost:hover { border-color: var(--bf); background: var(--card); box-shadow: 0 0 0 3px var(--bf-m); }
+.wb-declic .btn.small { min-height: 40px; padding: 8px 16px; font-size: .88rem; }
+.wb-declic .btn[disabled], .wb-declic .btn[aria-disabled="true"] { cursor: not-allowed; }
+.wb-declic .btn[disabled]:hover { box-shadow: none; }
+.wb-declic .btn.ghost[disabled]:hover { background: var(--card); border-color: var(--line); }
+.wb-declic .btn svg { width: 18px; height: 18px; flex: none; }
+.wb-declic .tag { display: inline-block; font: 700 .76rem/1 var(--title); padding: 4px 8px; border-radius: var(--pill); color: var(--on-fill); vertical-align: .1em; }
+.wb-declic .tag.va { background: var(--va); }
+.wb-declic .tag.nvao { background: var(--nvao); }
+.wb-declic .tag.nva { background: var(--nva); }
+.wb-declic .q-feedback:empty { display: none; }
+.wb-declic .q-feedback { margin-top: 16px; padding: 16px; border-radius: var(--radius); border: 1px solid; }
+.wb-declic .q-feedback.ok { background: var(--vc); border-color: var(--vf); }
+.wb-declic .q-feedback.ko { background: var(--jc); border-color: var(--jf); }
+.wb-declic .q-feedback strong { display: block; font-family: var(--title); }
+.wb-declic .q-feedback.ok strong { color: var(--ink); }
+.wb-declic .q-feedback.ko strong { color: var(--ink); }
+.wb-declic .q-feedback p { margin: 4px 0 0; }

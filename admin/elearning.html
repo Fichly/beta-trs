@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>E-learning TRS · admin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap">
+<style>
+/* Retours des testeurs TRS sur le module e-learning, rattachés à leur code. Page construite par tools/site-elearning-trs.py. */
+:root { --bg:#f7f6f6; --surface:#fff; --soft:#f3f4fb; --line:#e4e1e1; --fg:#231f20; --muted:#5d5758; --accent:#3c4399; --accent-ink:#fff;
+        --ok:#2f5a1f; --ok-bg:#e8f4e3; --ko:#a83434; --ko-bg:#fce5e5; --r:14px }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg:#17181f; --surface:#20222c; --soft:#262941; --line:#343746; --fg:#ecebf2; --muted:#a9a8b8; --accent:#aab2f2; --accent-ink:#17181f;
+        --ok:#a6d48e; --ok-bg:#1f2b1c; --ko:#f2a2a0; --ko-bg:#32201f; color-scheme: dark } }
+* { box-sizing: border-box }
+[hidden] { display: none !important }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 15px/1.5 Inter, system-ui, sans-serif }
+.ruban { height: 6px; background: linear-gradient(90deg, #ea7773 0 16.667%, #5ea6dd 0 33.333%, #b88bc4 0 50%, #c3e0b4 0 66.667%, #f3cb46 0 83.333%, #5ea6dd 0 100%) }
+.wrap { max-width: 1000px; margin: 0 auto; padding: 20px 16px 64px; display: grid; gap: 18px }
+h1 { margin: 0; font-size: clamp(24px, 4vw, 32px); font-weight: 800; letter-spacing: -.02em }
+.eyebrow { font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--accent) }
+.muted { color: var(--muted) }
+a { color: var(--accent) }
+.row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center }
+.btn, select { border: 1px solid var(--line); background: var(--surface); color: var(--fg); border-radius: 999px; padding: 8px 16px; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; max-width: 100% }
+.btn[aria-pressed="true"], .btn-main { background: var(--accent); color: var(--accent-ink); border-color: var(--accent) }
+.chiffres { display: flex; gap: 10px; flex-wrap: wrap }
+.chiffres div { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 8px 14px; font-size: 14px }
+.chiffres b { display: block; font-size: 22px; font-variant-numeric: tabular-nums }
+.carte { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 14px 16px; display: grid; gap: 8px; min-width: 0 }
+.carte h2 { margin: 0; font-size: 16px }
+.enonce { font-size: 14px; color: var(--muted) }
+.comptes { font-size: 13px }
+.tag-ok { color: var(--ok); font-weight: 700 } .tag-ko { color: var(--ko); font-weight: 700 }
+.rep { border-top: 1px solid var(--line); padding-top: 8px; display: grid; gap: 2px; overflow-wrap: anywhere }
+.rep .qui { font-weight: 650; font-size: 14px }
+.rep .qui small { font-weight: 400; color: var(--muted) }
+.rep p { margin: 0; white-space: pre-wrap }
+.pill { display: inline-block; border-radius: 999px; padding: 0 8px; font-size: 12px; font-weight: 700; margin-left: 6px }
+.pill.ok { background: var(--ok-bg); color: var(--ok) } .pill.ko { background: var(--ko-bg); color: var(--ko) }
+#etat { font-size: 14px }
+#toast { position: fixed; left: 50%; bottom: 18px; transform: translateX(-50%); background: var(--fg); color: var(--bg); padding: 10px 16px; border-radius: 999px; font-size: 14px; font-weight: 600 }
+</style>
+</head>
+<body>
+<div class="ruban" aria-hidden="true"></div>
+<div class="wrap">
+  <div class="row" style="justify-content:space-between">
+    <div style="display:grid;gap:4px"><span class="eyebrow">Bêta TRS · admin</span><h1>Retours sur le module e-learning</h1></div>
+    <a href="./">← Retours sur les fiches</a>
+  </div>
+  <p class="muted">Chaque remarque est rattachée au code du testeur. Le module : <a href="../elearning/">fichly.github.io/beta-trs/elearning/</a></p>
+  <div class="chiffres" id="chiffres"></div>
+  <div class="row">
+    <button class="btn" type="button" id="f-ko" aria-pressed="false">Seulement « Pas bien »</button>
+    <label class="muted" for="f-qui" style="font-size:14px">Testeur</label>
+    <select id="f-qui"><option value="">Tous</option></select>
+    <button class="btn" type="button" id="recharger">Recharger</button>
+    <button class="btn btn-main" type="button" id="export">Exporter (.md)</button>
+  </div>
+  <p id="etat" class="muted" role="status">Chargement…</p>
+  <div id="liste" style="display:grid;gap:12px"></div>
+</div>
+<div id="toast" hidden role="status"></div>
+<script>
+(function () {
+  'use strict';
+  var SB = {"url": "https://ewxjaphvlatzkwaihozi.supabase.co", "key": "sb_publishable_IDWUkiAA8WYaD_NxuXdQcw_T_TFSlSY"}, CODE = "33CA04E83BFDE34790E574A012DCBD69";
+  var C = null, R = [], filtreKo = false, filtreQui = '';
+  function $(s) { return document.querySelector(s); }
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function toast(t) { var e = $('#toast'); e.textContent = t; e.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(function () { e.hidden = true; }, 2600); }
+  function rpc(fn, args) {
+    return fetch(SB.url + '/rest/v1/rpc/' + fn, { method: 'POST', headers: { apikey: SB.key, 'Content-Type': 'application/json' }, body: JSON.stringify(args) })
+      .then(function (r) { return r.json().then(function (j) { if (!r.ok) throw new Error((j && j.message) || r.status); return j; }); });
+  }
+  /* Mêmes clés, libellés et ordre que le module (elearning/index.html) */
+  function libelle(cle) {
+    var m;
+    if (cle === 'global') return 'Avis général';
+    if (cle === 'intro.video') return 'Vidéo de présentation';
+    if ((m = /^m(\d)\.(video|texte|declic)$/.exec(cle))) return 'Module ' + m[1] + ' · ' + { video: 'Vidéo', texte: 'Texte', declic: 'Déclic' }[m[2]];
+    if ((m = /^m(\d)\.q(\d+)$/.exec(cle))) return 'Module ' + m[1] + ' · Question ' + m[2];
+    if ((m = /^final\.q(\d+)$/.exec(cle))) return 'Test final · Question ' + m[1];
+    return cle;
+  }
+  function enonce(cle) {
+    var m;
+    try {
+      if ((m = /^m(\d)\.q(\d+)$/.exec(cle))) return C.modules[m[1] - 1].quiz[m[2] - 1].prompt;
+      if ((m = /^final\.q(\d+)$/.exec(cle))) return C.final[m[1] - 1].prompt;
+    } catch (e) { /* question absente */ }
+    return '';
+  }
+  function ordreCles() {
+    var o = ['intro.video'];
+    C.modules.forEach(function (m) { o.push('m' + m.n + '.video', 'm' + m.n + '.declic'); m.quiz.forEach(function (q, i) { o.push('m' + m.n + '.q' + (i + 1)); }); o.push('m' + m.n + '.texte'); });
+    C.final.forEach(function (q, i) { o.push('final.q' + (i + 1)); });
+    o.push('global');
+    return o;
+  }
+  function qui(r) { return (r.prenom || '') + ' ' + (r.nom || ''); }
+  function verdict(v) { return v === 'ok' ? 'C’est OK' : v === 'ko' ? 'Pas bien' : 'Sans verdict'; }
+  function visibles() { return R.filter(function (r) { return (!filtreKo || r.verdict === 'ko') && (!filtreQui || r.code === filtreQui); }); }
+  function parCle(rows) {
+    var o = {}, ordre = ordreCles();
+    rows.forEach(function (r) { (o[r.cle] = o[r.cle] || []).push(r); });
+    return ordre.concat(Object.keys(o).filter(function (k) { return ordre.indexOf(k) < 0; })).filter(function (k) { return o[k]; }).map(function (k) { return [k, o[k]]; });
+  }
+  function afficher() {
+    var codes = {}; R.forEach(function (r) { codes[r.code] = r; });
+    var ok = R.filter(function (r) { return r.verdict === 'ok'; }).length, ko = R.filter(function (r) { return r.verdict === 'ko'; }).length, com = R.filter(function (r) { return r.commentaire.trim(); }).length;
+    $('#chiffres').innerHTML = [[Object.keys(codes).length, 'testeurs'], [ok, '« C’est OK »'], [ko, '« Pas bien »'], [com, 'commentaires']].map(function (x) { return '<div><b>' + x[0] + '</b>' + x[1] + '</div>'; }).join('');
+    var sel = $('#f-qui'), cur = sel.value;
+    sel.innerHTML = '<option value="">Tous</option>' + Object.keys(codes).sort(function (a, b) { return qui(codes[a]).localeCompare(qui(codes[b]), 'fr'); }).map(function (c) {
+      var n = R.filter(function (r) { return r.code === c; }).length;
+      return '<option value="' + esc(c) + '">' + esc(qui(codes[c]).trim() || c) + ' · ' + esc(c) + ' (' + n + ')</option>';
+    }).join('');
+    sel.value = cur;
+    var blocs = parCle(visibles());
+    $('#liste').innerHTML = blocs.map(function (b) {
+      var k = b[0], a = b[1], e = enonce(k), nok = a.filter(function (r) { return r.verdict === 'ok'; }).length, nko = a.filter(function (r) { return r.verdict === 'ko'; }).length;
+      a = a.slice().sort(function (x, y) { return (y.verdict === 'ko') - (x.verdict === 'ko') || (x.updated_at < y.updated_at ? -1 : 1); });
+      return '<section class="carte"><h2>' + esc(libelle(k)) + '</h2>' + (e ? '<p class="enonce">« ' + esc(e) + ' »</p>' : '') +
+        '<p class="comptes"><span class="tag-ok">' + nok + ' OK</span> · <span class="tag-ko">' + nko + ' pas bien</span></p>' +
+        a.map(function (r) {
+          return '<div class="rep"><span class="qui">' + esc(qui(r).trim() || 'Testeur') + ' <small>· code ' + esc(r.code) + ' · ' + new Date(r.updated_at).toLocaleDateString('fr-FR') + '</small>' +
+            (r.verdict ? '<span class="pill ' + esc(r.verdict) + '">' + verdict(r.verdict) + '</span>' : '') + '</span>' +
+            (r.commentaire.trim() ? '<p>' + esc(r.commentaire.trim()) + '</p>' : '') + '</div>';
+        }).join('') + '</section>';
+    }).join('') || '<p class="muted">Aucun retour pour ce filtre.</p>';
+  }
+  function markdown() {
+    var L = ['# Retours sur le module e-learning TRS', '', 'Export du ' + new Date().toLocaleString('fr-FR') + (filtreKo ? ' · seulement « Pas bien »' : '') + (filtreQui ? ' · testeur ' + filtreQui : ''), ''];
+    parCle(visibles()).forEach(function (b) {
+      var e = enonce(b[0]);
+      L.push('## ' + libelle(b[0]) + ' (' + b[0] + ')'); if (e) L.push('', '> ' + e); L.push('');
+      b[1].forEach(function (r) { L.push('- **' + (qui(r).trim() || 'Testeur') + '** (code ' + r.code + ') : ' + verdict(r.verdict) + (r.commentaire.trim() ? '. ' + r.commentaire.trim().replace(/\s*\n\s*/g, ' / ') : '')); });
+      L.push('');
+    });
+    return L.join('\n');
+  }
+  $('#f-ko').onclick = function () { filtreKo = !filtreKo; this.setAttribute('aria-pressed', String(filtreKo)); afficher(); };
+  $('#f-qui').onchange = function () { filtreQui = this.value; afficher(); };
+  $('#export').onclick = function () {
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([markdown()], { type: 'text/markdown' }));
+    a.download = 'retours-elearning-trs-' + new Date().toISOString().slice(0, 10) + '.md';
+    document.body.appendChild(a); a.click(); a.remove(); toast('Export téléchargé.');
+  };
+  function charger() {
+    $('#etat').textContent = 'Chargement…';
+    return rpc('admin_lire_elearning', { p_code: CODE }).then(function (rows) {
+      R = (rows || []).map(function (r) { r.commentaire = r.commentaire || ''; return r; });
+      $('#etat').textContent = R.length ? 'Mis à jour à ' + new Date().toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' }) + '.' : 'Pas encore de retour sur le module.';
+      afficher();
+    }, function (e) { $('#etat').textContent = 'Lecture impossible : ' + e.message; });
+  }
+  $('#recharger').onclick = charger;
+  fetch('../elearning/contenu.json').then(function (r) { return r.json(); }).then(function (c) { C = c; return charger(); })
+    .catch(function () { $('#etat').textContent = 'Le contenu du module n’a pas pu être chargé.'; });
+})();
+</script>
+</body>
+</html>

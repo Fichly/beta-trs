@@ -1,0 +1,215 @@
+WEBVTT
+
+1
+00:00:00.640 --> 00:00:02.860
+Bienvenue dans ce quatrième module.
+
+2
+00:00:02.860 --> 00:00:06.600
+Claire présente le TRS de la presse
+P quatre à la direction.
+
+3
+00:00:06.600 --> 00:00:08.000
+Soixante-deux pour cent.
+
+4
+00:00:08.000 --> 00:00:11.760
+Et la question tombe aussitôt :
+« Faut-il acheter une deuxième presse ? »
+
+5
+00:00:11.760 --> 00:00:17.600
+Pour répondre, le TRS ne suffit pas.
+Il a deux cousins : le TRG et le TRE.
+
+6
+00:00:17.980 --> 00:00:20.840
+Trois indicateurs,
+pour trois questions différentes.
+
+7
+00:00:22.440 --> 00:00:24.960
+Reprenons l’escalier
+des temps du module deux.
+
+8
+00:00:24.960 --> 00:00:27.840
+Le TRS se calcule sur le temps requis :
+
+9
+00:00:27.840 --> 00:00:30.640
+le temps où l’on demande
+à la machine de produire.
+
+10
+00:00:30.640 --> 00:00:33.900
+Il répond à la question :
+quand on lui demande de produire,
+
+11
+00:00:33.900 --> 00:00:35.700
+la machine produit-elle bien ?
+
+12
+00:00:35.700 --> 00:00:38.280
+C’est l’indicateur
+de l’atelier et de l’équipe.
+
+13
+00:00:38.280 --> 00:00:41.000
+Pour la presse P quatre :
+soixante-deux pour cent.
+
+14
+00:00:42.780 --> 00:00:47.840
+Le TRG, le taux de rendement global,
+se calcule sur le temps d’ouverture.
+
+15
+00:00:47.840 --> 00:00:50.620
+On y compte aussi les arrêts prévus,
+comme la pause.
+
+16
+00:00:50.620 --> 00:00:53.760
+Il répond à la question :
+pendant que l’atelier est ouvert,
+
+17
+00:00:53.760 --> 00:00:55.700
+combien de temps sert vraiment ?
+
+18
+00:00:55.700 --> 00:00:57.020
+Pour la presse P quatre,
+
+19
+00:00:57.020 --> 00:00:59.500
+deux cent quatre-vingt-dix-sept
+minutes de temps utile,
+
+20
+00:00:59.500 --> 00:01:03.560
+sur cinq cent dix minutes d’ouverture :
+environ cinquante-huit pour cent.
+
+21
+00:01:03.560 --> 00:01:06.780
+Le TRG est toujours un peu
+plus bas que le TRS.
+
+22
+00:01:06.780 --> 00:01:09.860
+Il intéresse ceux qui organisent
+les postes et les pauses.
+
+23
+00:01:11.520 --> 00:01:16.620
+Le TRE, le taux de rendement économique,
+se calcule sur le temps total :
+
+24
+00:01:16.620 --> 00:01:19.420
+vingt-quatre heures sur vingt-quatre,
+sept jours sur sept.
+
+25
+00:01:19.420 --> 00:01:24.020
+Il répond à la question : l’équipement que
+l’on a acheté, l’utilise-t-on vraiment ?
+
+26
+00:01:24.020 --> 00:01:27.060
+Pour la presse P quatre :
+deux cent quatre-vingt-dix-sept minutes,
+
+27
+00:01:27.060 --> 00:01:28.720
+sur mille quatre cent quarante.
+
+28
+00:01:28.720 --> 00:01:30.680
+Environ vingt et un pour cent.
+
+29
+00:01:30.680 --> 00:01:32.140
+Vingt et un pour cent !
+
+30
+00:01:32.140 --> 00:01:35.860
+La presse passe l’essentiel
+de la journée à l’arrêt, atelier fermé.
+
+31
+00:01:37.500 --> 00:01:41.540
+Revenons à la question de la direction.
+Faut-il acheter une deuxième presse ?
+
+32
+00:01:41.540 --> 00:01:45.180
+Le TRE montre qu’il reste
+énormément de temps disponible,
+
+33
+00:01:45.180 --> 00:01:46.680
+hors des heures d’ouverture.
+
+34
+00:01:46.680 --> 00:01:49.820
+Et le TRS montre que, pendant
+les heures d’ouverture,
+
+35
+00:01:49.820 --> 00:01:52.440
+près de quatre dixièmes
+du temps se perdent.
+
+36
+00:01:52.440 --> 00:01:56.420
+Avant d’acheter, il y a deux leviers
+moins chers : réduire les pertes,
+
+37
+00:01:56.420 --> 00:02:01.520
+à commencer par le changement de série…
+et, si besoin, ouvrir un poste de plus.
+
+38
+00:02:01.520 --> 00:02:07.320
+Le TRS sert à améliorer la machine.
+Le TRE sert à décider des investissements.
+
+39
+00:02:08.919 --> 00:02:10.320
+Retenons l’essentiel.
+
+40
+00:02:10.320 --> 00:02:13.240
+Le TRS se calcule sur le temps requis :
+
+41
+00:02:13.240 --> 00:02:15.900
+la machine produit-elle bien
+quand on le lui demande ?
+
+42
+00:02:15.900 --> 00:02:21.180
+Le TRG, sur le temps d’ouverture :
+l’atelier ouvert est-il bien utilisé ?
+
+43
+00:02:21.180 --> 00:02:26.260
+Le TRE, sur le temps total :
+l’équipement acheté est-il rentabilisé ?
+
+44
+00:02:27.960 --> 00:02:32.180
+Dans le dernier module :
+un TRS ne vaut que par ses données.
+
+45
+00:02:32.180 --> 00:02:36.020
+Les pièges à éviter…
+et comment s’en servir pour agir.
+

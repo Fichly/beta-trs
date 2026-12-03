@@ -1,0 +1,172 @@
+/* =====================================================================
+   Fichly Formations · moteur « étapes » des déclics (etapes.js) : ordre, tri, choix, carte de contrôle
+   Charte V2, comme paires.css : contour 1 px, arrondis 12 / 8 px, pas d'ombre, texte à l'encre ;
+   zones tactiles ≥ 44 px ; rien de plus large que 343 px à 375 px ; pas de violet ;
+   mouvement coupé si « réduire les animations ». Couleur du chapitre : --module, --module-m, --module-c.
+   ===================================================================== */
+.wb-declic.de { display: grid; gap: 14px; }
+.de .de-sr { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.de p { margin: 0; }
+.de .de-deja { font-size: .86rem; }
+
+/* Plan des étapes */
+.de .de-plan { display: flex; flex-wrap: wrap; gap: 6px 14px; margin: 0; padding: 0; list-style: none; font: 700 .8rem/1.3 var(--title); }
+.de .de-plan li { display: inline-flex; align-items: center; gap: 6px; min-width: 0; }
+.de .de-plan-n { display: inline-grid; place-items: center; flex: none; width: 24px; height: 24px; border-radius: 50%; border: 1px dashed var(--line-ui); background: var(--white); font-size: .76rem; }
+.de .de-plan li.is-cur .de-plan-n { background: var(--module); color: var(--on-module); border: 1px solid var(--module); }
+.de .de-plan li.is-fait .de-plan-n { background: var(--vm); border: 1px solid var(--vf); }
+.de .de-plan li:not(.is-cur) > span:last-child { font-weight: 400; }
+
+.de .de-stage { display: grid; gap: 12px; min-width: 0; }
+.de .de-head { display: grid; gap: 4px; }
+.de .de-k, .de .de-cpt { font: 700 .78rem/1.2 var(--title); letter-spacing: .06em; text-transform: uppercase; color: var(--ink); }
+.de .de-h { margin: 0; font: 700 1.12rem/1.3 var(--title); color: var(--ink); }
+.de .de-h:focus, .de .de-q:focus, .de .de-item:focus, .de .de-bilan:focus { outline: none; }
+.de .de-cons { font-size: .94rem; }
+.de .de-body { display: grid; gap: 12px; min-width: 0; }
+.de .de-fb:empty { display: none; }
+.de .de-fb .q-feedback { margin-top: 0; }
+.de .de-fb em { font-style: normal; font-weight: 700; }
+.de .de-suite { margin-top: 12px; }
+.de .btn:focus-visible, .de button:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.de button { -webkit-tap-highlight-color: transparent; }
+
+/* --- Ordre --------------------------------------------------------- */
+.de .de-slots { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.de .de-slot { display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 6px 10px; border: 1px dashed var(--line-ui); border-radius: var(--radius-sm); background: var(--white); }
+.de .de-slot.is-cur { border: 2px solid var(--module); background: var(--module-c); }
+.de .de-slot.is-ok { border: 1px solid var(--vf); background: var(--vc); }
+.de .de-num { display: inline-grid; place-items: center; flex: none; width: 28px; height: 28px; border-radius: 50%; background: var(--card); border: 1px solid var(--line-ui); font: 700 .86rem/1 var(--title); }
+.de .de-slot.is-ok .de-num { background: var(--vf); border-color: var(--vf); }
+.de .de-slot-t { min-width: 0; font-size: .9rem; overflow-wrap: anywhere; }
+.de .de-slot:not(.is-ok) .de-slot-t { font-style: italic; }
+.de .de-slot-t { display: grid; }
+.de .de-slot-t [data-t] { display: grid; }
+.de .de-slot-t span { font-weight: 400; font-size: .84rem; }
+.de .de-ask { font: 700 .95rem/1.35 var(--title); }
+.de .de-pool { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.de .de-tuile {
+  display: grid; gap: 2px; align-content: center; min-height: 52px; width: 100%; padding: 8px 12px; text-align: left; cursor: pointer;
+  background: var(--card); border: 1px solid var(--line-ui); border-radius: var(--radius-sm); font: 400 .9rem/1.3 var(--body); color: var(--ink); overflow-wrap: anywhere;
+}
+.de .de-tuile b { font-weight: 700; }
+.de .de-tuile span { font-size: .82rem; }
+.de .de-tuile.is-ko { background: var(--rc); border-color: var(--rf); }
+.de .de-tuile.is-hint { border: 2px solid var(--vf); box-shadow: 0 0 0 3px var(--vm); }
+
+/* --- Tri ------------------------------------------------------------ */
+.de .de-card { display: grid; gap: 12px; padding: 14px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--white); }
+.de .de-card-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.de .de-pips { display: flex; gap: 4px; margin: 0; padding: 0; list-style: none; }
+.de .de-pips li { width: 10px; height: 10px; border-radius: 50%; border: 1px solid var(--line-ui); background: var(--card); }
+.de .de-pips li.is-cur { background: var(--module-m); border-color: var(--module); }
+.de .de-pips li.is-ok { background: var(--vf); border-color: var(--vf); }
+.de .de-pips li.is-ko { background: var(--rf); border-color: var(--rf); }
+.de .de-item { font: 700 1.04rem/1.35 var(--title); overflow-wrap: anywhere; }
+.de .de-det { font-size: .9rem; }
+.de .de-choices { display: grid; gap: 8px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.de .de-choices.de-n3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.de .de-choice {
+  --cf: var(--bf); --cm: var(--bf-m); --cc: var(--bf-c);
+  position: relative; display: grid; gap: 2px; align-content: center; justify-items: center; min-height: 56px; padding: 8px 6px; cursor: pointer;
+  text-align: center; background: var(--cc); color: var(--ink); border: 1px solid var(--cf); border-top: 4px solid var(--cf); border-radius: var(--radius-sm);
+  font: 400 .82rem/1.25 var(--body); overflow-wrap: anywhere;
+}
+.de .de-choice b { font: 700 .92rem/1.2 var(--title); }
+.de .de-c-v { --cf: var(--vf); --cm: var(--vm); --cc: var(--vc); }
+.de .de-c-r { --cf: var(--rf); --cm: var(--rm); --cc: var(--rc); }
+.de .de-c-j { --cf: var(--jf); --cm: var(--jm); --cc: var(--jc); }
+.de .de-c-bc { --cf: var(--bcf); --cm: var(--bcm); --cc: var(--bcc); }
+.de .de-c-o { --cf: var(--of); --cm: var(--om); --cc: var(--oc); }
+.de .de-choice[aria-disabled="true"] { cursor: default; }
+.de .de-choice.is-answer { background: var(--cm); box-shadow: 0 0 0 2px var(--ink); }
+.de .de-choice.is-wrong { background: var(--white); border-style: dashed; }
+.de .de-choice.is-dim { opacity: .55; }
+.de .de-mark { position: absolute; top: -9px; right: -7px; display: none; width: 22px; height: 22px; padding: 3px; border-radius: 50%; background: var(--white); border: 1px solid var(--ink); }
+.de .de-mark:not(:empty) { display: block; }
+.de .de-mark svg { display: block; width: 100%; height: 100%; }
+
+/* --- Choix ------------------------------------------------------------ */
+.de .de-q { font: 700 1rem/1.4 var(--title); }
+.de .de-opts { display: grid; gap: 8px; }
+.de .de-opt {
+  display: flex; align-items: center; gap: 10px; min-height: 48px; width: 100%; padding: 8px 12px; text-align: left; cursor: pointer;
+  background: var(--card); border: 1px solid var(--line-ui); border-radius: var(--radius-sm); font: 400 .92rem/1.35 var(--body); color: var(--ink); overflow-wrap: anywhere;
+}
+.de .de-l { display: inline-grid; place-items: center; flex: none; width: 28px; height: 28px; border-radius: 50%; border: 1px solid var(--line-ui); background: var(--white); font: 700 .82rem/1 var(--title); }
+.de .de-opt-t { min-width: 0; }
+.de .de-opt.is-ok { background: var(--vc); border: 2px solid var(--vf); }
+.de .de-opt.is-ok .de-l { background: var(--vf); border-color: var(--vf); }
+.de .de-opt.is-ko { background: var(--rc); border-color: var(--rf); }
+.de .de-opt.is-ko .de-opt-t { text-decoration: line-through; text-decoration-thickness: 1px; }
+.de .de-opt.is-dim { opacity: .55; }
+.de .de-opt[aria-disabled="true"] { cursor: default; }
+.de .de-dessin { margin: 0; padding: 10px; border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--white); }
+.de .de-dessin svg { display: block; width: 100%; max-width: 420px; height: auto; margin: 0 auto; }
+.de .de-dessin figcaption { margin-top: 6px; font-size: .8rem; text-align: center; }
+
+/* Dessins (histogrammes, Pareto) : classes dd- */
+.de .dd-fond { fill: var(--white); }
+.de .dd-tol { fill: var(--vc); }
+.de .dd-lim { stroke: var(--vf); stroke-width: 2; stroke-dasharray: 5 4; }
+.de .dd-cible { stroke: var(--ink); stroke-width: 1.5; }
+.de .dd-axe { stroke: var(--line-strong); stroke-width: 1.5; }
+.de .dd-barre { fill: var(--bf-m); stroke: var(--bf); stroke-width: 1.2; }
+.de .dd-barre-hors { fill: var(--rm); stroke: var(--rf); stroke-width: 1.2; }
+.de .dd-barre-forte { fill: var(--rm); stroke: var(--rf); stroke-width: 1.5; }
+.de .dd-txt { font: 600 11px var(--body); fill: var(--ink); }
+.de .dd-txt-m { text-anchor: middle; }
+.de .dd-txt-f { font-weight: 700; }
+
+/* --- Carte de contrôle ------------------------------------------------ */
+.de .de-chart { display: grid; gap: 4px; padding: 10px 10px 8px; border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--white); }
+.de .de-ax { font-size: .78rem; }
+.de .de-plot { position: relative; height: 200px; padding-right: 58px; }
+.de .de-plot-in { position: relative; height: 100%; }
+.de .de-ln { position: absolute; left: 0; right: 0; height: 0; border-top: 2px dashed var(--rf); pointer-events: none; }
+.de .de-ln-c { border-top: 1.5px solid var(--ink); }
+.de .de-ln { right: -58px; }
+.de .de-ln i { position: absolute; right: 0; top: 0; width: 54px; transform: translateY(-50%); padding: 2px 0 2px 4px; font: 600 .68rem/1.15 var(--body); font-style: normal; background: var(--white); }
+.de .de-trace { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.de .de-trace polyline { fill: none; stroke: var(--bf-m); stroke-width: 2; }
+.de .de-cols { position: absolute; inset: 0; display: grid; }
+.de .de-pt { position: relative; min-width: 0; height: 100%; padding: 0; background: transparent; border: 0; border-radius: 6px; cursor: pointer; }
+.de .de-pt[aria-disabled="true"] { cursor: default; }
+.de .de-dot { position: absolute; left: 50%; width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%; background: var(--bf); border: 2px solid var(--white); box-shadow: 0 0 0 1px var(--bf); }
+.de .de-pt.is-ko { background: var(--rc); }
+.de .de-pt.is-sig .de-dot { width: 20px; height: 20px; margin: -10px 0 0 -10px; background: var(--of); box-shadow: 0 0 0 2px var(--ink); }
+.de .de-aucun .btn { width: 100%; }
+.de .de-aucun .btn.is-ok { background: var(--vc); border: 2px solid var(--vf); }
+.de .de-aucun .btn.is-ko { background: var(--rc); border-color: var(--rf); }
+
+/* --- Bilan -------------------------------------------------------------- */
+.de .de-bilan { display: grid; gap: 10px; justify-items: start; }
+.de .de-score { font-size: 1.05rem; }
+.de .de-score b { font-size: 1.6rem; }
+.de .de-recap { display: grid; gap: 4px; width: 100%; margin: 0; padding: 0; list-style: none; }
+.de .de-recap li { display: flex; justify-content: space-between; gap: 12px; padding: 6px 10px; border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--white); font-size: .9rem; }
+
+@media (min-width: 640px) {
+  .de .de-pool { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .de .de-choices.de-n4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .de .de-choices.de-n5, .de .de-choices.de-n6 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .de .de-plot { height: 220px; }
+}
+@media (min-width: 900px) {
+  .de .de-choices.de-n5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+}
+@media (max-width: 380px) {
+  .de .de-card { padding: 10px; }
+  .de .de-choices.de-n3 { gap: 6px; }
+  .de .de-choice { padding: 8px 4px; font-size: .78rem; }
+  .de .de-tuile { padding: 8px 9px; font-size: .86rem; }
+}
+@media (hover: hover) {
+  .de .de-tuile:hover { box-shadow: 0 0 0 3px var(--bf-m); }
+  .de .de-choice:hover:not([aria-disabled="true"]) { box-shadow: 0 0 0 3px var(--cm); }
+  .de .de-opt:hover:not([aria-disabled="true"]) { box-shadow: 0 0 0 3px var(--bf-m); }
+  .de .de-pt:hover:not([aria-disabled="true"]) { background: var(--bf-c); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .de .de-tuile, .de .de-choice, .de .de-opt, .de .de-pt { transition: box-shadow .15s ease, background-color .15s ease; }
+}

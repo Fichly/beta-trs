@@ -1,0 +1,48 @@
+/* =====================================================================
+   Fichly · White Belt Lean en 1 h — « Les paires » (déclics des chapitres 3 et 5, declics/paires.js)
+   Charte V2 : contour 1 px, arrondis 12 / 8 px, pas d'ombre ; cartes ≥ 44 px ; deux colonnes
+   jusqu'à 375 px (rien de plus large que 343 px).
+   ===================================================================== */
+.wb-declic.dp { display: grid; gap: 12px; }
+.dp .dp-k { margin: 0; font: 700 .78rem/1.2 var(--title); letter-spacing: .06em; text-transform: uppercase; color: var(--ink); }
+.dp .dp-aide, .dp .dp-deja { margin: 0; font-size: .94rem; color: var(--ink); }
+.dp .dp-deja { font-size: .86rem; }
+.dp .dp-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; align-items: start; }
+.dp .dp-col { display: grid; gap: 8px; min-width: 0; }
+.dp .dp-h { margin: 0; font: 700 .82rem/1.3 var(--title); color: var(--ink); }
+.dp .dp-carte {
+  min-height: 52px; width: 100%; padding: 10px 12px; text-align: left; cursor: pointer;
+  font: 400 .9rem/1.35 var(--body); color: var(--ink);
+  background: var(--card); border: 1px solid var(--line-ui, var(--line)); border-radius: var(--radius-sm, 8px);
+  overflow-wrap: anywhere;
+}
+.dp .dp-d { font-weight: 700; }
+.dp .dp-carte:hover:not(:disabled) { box-shadow: 0 0 0 3px var(--bf-m); }
+.dp .dp-carte:focus-visible { outline: 3px solid var(--focus); outline-offset: 1px; }
+.dp .dp-carte.is-sel { background: var(--bf-c); border-color: var(--bf); box-shadow: 0 0 0 2px var(--bf); }
+.dp .dp-carte.is-ok { background: var(--vm); border-color: var(--vf); cursor: default; }
+.dp .dp-carte.is-ko { background: var(--rc); border-color: var(--rf); }
+.dp .dp-fb:empty { display: none; }
+.dp .dp-fb .dp-dessin { display: block; max-width: 180px; margin: 6px 0 4px; }
+.dp .dp-fb .dp-dessin svg { display: block; width: 100%; height: auto; }
+.dp .dp-suite { margin-top: 10px; }
+.dp .dp-bilan { display: grid; gap: 10px; justify-items: start; }
+.dp .dp-bilan p { margin: 0; }
+.dp .dp-score { font-size: 1.05rem; }
+.dp .dp-score b { font-size: 1.6rem; }
+
+/* Dessins des repères (chapitre 5) */
+.dp .dp-s-fond { fill: var(--white, #fff); stroke: var(--line-strong); stroke-width: 1.5; }
+.dp .dp-s-bleu { fill: var(--bf-m); stroke: var(--ink); stroke-width: 1.2; }
+.dp .dp-s-vide { fill: none; stroke: var(--ink); stroke-width: 1.5; stroke-dasharray: 3 2; }
+.dp .dp-s-jaune { fill: var(--jm); stroke: var(--ink); stroke-width: 1.2; }
+.dp .dp-s-jaune-trait { fill: none; stroke: var(--jf); stroke-width: 3; stroke-dasharray: 6 4; }
+.dp .dp-s-orange { fill: var(--of); stroke: var(--ink); stroke-width: 1.2; }
+.dp .dp-s-max { stroke: var(--vf); stroke-width: 3; }
+.dp .dp-s-min { stroke: var(--rf); stroke-width: 3; }
+.dp .dp-s-txt { font: 700 9px var(--title); fill: var(--ink); text-anchor: middle; }
+
+@media (max-width: 380px) {
+  .dp .dp-cols { gap: 8px; }
+  .dp .dp-carte { padding: 8px 9px; font-size: .84rem; }
+}

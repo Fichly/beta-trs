@@ -1,0 +1,505 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Bêta-test Le TRS · e-learning</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="d/wb1h-base.css">
+<link rel="stylesheet" href="d/communs/scene.css">
+<style>
+/* Mise en page : en-tête, liste des modules à gauche (colonne étroite), module en cours au centre ; chaque élément porte son encart « Votre avis ». Charte Fichly. */
+:root {
+  --bg: #f7f6f6; --surface: #ffffff; --soft: #f3f4fb; --line: #e4e1e1;
+  --fg: #231f20; --muted: #5d5758; --accent: #3c4399; --accent-ink: #ffffff; --accent-soft: #e4e5f3;
+  --ok: #2f5a1f; --ok-bg: #e8f4e3; --ko: #a83434; --ko-bg: #fce5e5; --warn-bg: #faf0d7; --warn: #5c4500;
+  --font: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --r: 14px;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #17181f; --surface: #20222c; --soft: #262941; --line: #343746;
+  --fg: #ecebf2; --muted: #a9a8b8; --accent: #aab2f2; --accent-ink: #17181f; --accent-soft: #2c3058;
+  --ok: #a6d48e; --ok-bg: #1f2b1c; --ko: #f2a2a0; --ko-bg: #32201f; --warn-bg: #2c2715; --warn: #f3cb46; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #17181f; --surface: #20222c; --soft: #262941; --line: #343746;
+  --fg: #ecebf2; --muted: #a9a8b8; --accent: #aab2f2; --accent-ink: #17181f; --accent-soft: #2c3058;
+  --ok: #a6d48e; --ok-bg: #1f2b1c; --ko: #f2a2a0; --ko-bg: #32201f; --warn-bg: #2c2715; --warn: #f3cb46; color-scheme: dark }
+* { box-sizing: border-box }
+[hidden] { display: none !important }
+body { background: var(--bg); color: var(--fg); font-family: var(--font); font-size: 16px; line-height: 1.55; }
+.wrap { max-width: 1180px; margin: 0 auto; padding-block: 20px 64px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.ruban { height: 6px; background: linear-gradient(90deg, #ea7773 0 16.667%, #5ea6dd 0 33.333%, #b88bc4 0 50%, #c3e0b4 0 66.667%, #f3cb46 0 83.333%, #5ea6dd 0 100%); }
+h1, h2, h3 { text-wrap: balance; line-height: 1.2; margin: 0 }
+h1 { font-size: clamp(26px, 4vw, 36px); font-weight: 800; letter-spacing: -0.02em }
+h2 { font-size: 22px; font-weight: 700 }
+h3 { font-size: 18px; font-weight: 700 }
+p { margin: 0 }
+.eyebrow { font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent) }
+.muted { color: var(--muted) }
+.stack { display: flex; flex-direction: column; gap: 12px }
+.row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center }
+button { font: inherit; color: inherit; cursor: pointer }
+button:focus-visible, a:focus-visible, textarea:focus-visible, input:focus-visible, video:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px }
+.btn { border: 1px solid var(--line); background: var(--surface); border-radius: 999px; padding: 8px 16px; font-weight: 600; font-size: 14px }
+.btn:hover { border-color: var(--accent) }
+.btn-main { background: var(--accent); color: var(--accent-ink); border-color: var(--accent) }
+
+header.top { display: grid; gap: 16px; grid-template-columns: 1fr; padding-block: 8px 20px }
+.intro-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 18px; display: grid; gap: 14px }
+.howto { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+.howto div { background: var(--soft); border-radius: 10px; padding: 12px 14px; font-size: 14px }
+.howto b { display: block; margin-bottom: 2px }
+#etat { font-size: 14px; border-radius: 10px; padding: 10px 14px; background: var(--soft) }
+#etat.local { background: var(--warn-bg); color: var(--warn) }
+.nom-row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center }
+.nom-row input { flex: 1 1 260px; min-width: 0; border: 1px solid var(--line); background: var(--bg); color: var(--fg); border-radius: 10px; padding: 9px 12px; font: inherit; font-size: 15px }
+
+.layout { display: grid; gap: 24px; grid-template-columns: 1fr }
+@media (min-width: 960px) { .layout { grid-template-columns: 260px minmax(0, 1fr) } nav.mods { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 16px); align-self: start } }
+nav.mods { display: flex; flex-direction: column; gap: 6px; min-width: 0 }
+@media (max-width: 959px) { nav.mods { flex-direction: row; overflow-x: auto; padding-bottom: 4px } nav.mods a { flex: 0 0 auto; max-width: 240px } .mod-resume { display: none } }
+nav.mods a { display: grid; grid-template-columns: auto 1fr; gap: 2px 10px; padding: 10px 12px; border-radius: 12px; text-decoration: none; color: var(--fg); border: 1px solid transparent }
+nav.mods a:hover { background: var(--surface) }
+nav.mods a[aria-current="true"] { background: var(--surface); border-color: var(--accent) }
+.pastille { grid-row: span 2; width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; font-size: 13px; font-weight: 700; color: #231f20 }
+.mod-titre { font-weight: 650; font-size: 14px; line-height: 1.3 }
+.mod-resume { font-size: 12.5px; color: var(--muted); line-height: 1.35; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden }
+.mod-compte { grid-column: 2; font-size: 12px; color: var(--muted) }
+
+main { min-width: 0 }
+.module-head { display: grid; gap: 6px; margin-bottom: 14px }
+.onglets { display: flex; gap: 6px; flex-wrap: wrap; border-bottom: 1px solid var(--line); margin-bottom: 18px }
+.onglets button { border: 0; background: none; padding: 10px 14px; font-weight: 600; font-size: 15px; color: var(--muted); border-bottom: 3px solid transparent; margin-bottom: -1px }
+.onglets button[aria-selected="true"] { color: var(--fg); border-bottom-color: var(--accent) }
+.onglets .n { font-size: 11px; font-weight: 700; background: var(--soft); color: var(--muted); border-radius: 999px; padding: 1px 7px; margin-left: 4px }
+.panneau { display: grid; gap: 18px }
+video { width: 100%; max-width: 100%; aspect-ratio: 16/9; border-radius: var(--r); background: #000; display: block }
+
+.texte { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: clamp(16px, 3vw, 28px); max-width: 760px }
+.texte h3 { margin: 22px 0 8px; font-size: 19px }
+.texte h3:first-child { margin-top: 0 }
+.texte p, .texte ul, .texte ol, .texte blockquote { margin: 0 0 12px }
+.texte ul, .texte ol { padding-left: 22px }
+.texte li { margin-bottom: 4px }
+.texte blockquote { background: var(--soft); border-radius: 10px; padding: 10px 14px; font-weight: 600 }
+
+.declic-boite { background: #ffffff; color: #231f20; border-radius: var(--r); padding: clamp(10px, 2.5vw, 22px); border: 1px solid var(--line); color-scheme: light; min-width: 0 }
+.declic-tete { display: grid; gap: 4px }
+.declic-tete h3 { font-size: 20px }
+
+.question { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 16px; display: grid; gap: 12px }
+.question .enonce { font-weight: 650 }
+.choix { display: grid; gap: 8px }
+.choix button { text-align: left; border: 1px solid var(--line); background: var(--bg); border-radius: 10px; padding: 10px 12px; font-size: 15px; display: grid; grid-template-columns: 26px 1fr; gap: 8px; align-items: start }
+.choix button:hover:not(:disabled) { border-color: var(--accent) }
+.choix button:disabled { cursor: default }
+.choix .l { width: 24px; height: 24px; border-radius: 50%; background: var(--soft); display: grid; place-items: center; font-size: 12px; font-weight: 700 }
+.choix button.bon { background: var(--ok-bg); border-color: var(--ok) }
+.choix button.faux { background: var(--ko-bg); border-color: var(--ko) }
+.explication { font-size: 14.5px; background: var(--soft); border-radius: 10px; padding: 10px 12px }
+.explication b.ok { color: var(--ok) } .explication b.ko { color: var(--ko) }
+
+.avis { border: 1px dashed var(--accent); background: var(--soft); border-radius: 12px; padding: 12px 14px; display: grid; gap: 10px }
+.avis-tete { display: flex; gap: 10px; flex-wrap: wrap; align-items: center }
+.avis-tete span { font-size: 13px; font-weight: 700; color: var(--accent); margin-right: auto }
+.verdict { border: 1px solid var(--line); background: var(--surface); border-radius: 999px; padding: 6px 14px; font-size: 14px; font-weight: 600 }
+.verdict[aria-pressed="true"][data-v="ok"] { background: var(--ok-bg); border-color: var(--ok); color: var(--ok) }
+.verdict[aria-pressed="true"][data-v="ko"] { background: var(--ko-bg); border-color: var(--ko); color: var(--ko) }
+.avis textarea { width: 100%; min-height: 64px; resize: vertical; border: 1px solid var(--line); background: var(--surface); color: var(--fg); border-radius: 10px; padding: 9px 12px; font: inherit; font-size: 15px }
+.avis.compact textarea { min-height: 48px }
+
+.final-head { display: grid; gap: 6px; margin-bottom: 14px }
+.groupe-titre { font-size: 13px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; margin-top: 8px }
+
+#synthese { background: var(--surface); border: 2px solid var(--accent); border-radius: var(--r); padding: 18px; display: grid; gap: 14px }
+.chiffres { display: flex; gap: 10px; flex-wrap: wrap }
+.chiffres div { background: var(--soft); border-radius: 10px; padding: 8px 14px; font-size: 14px }
+.chiffres b { font-size: 20px; display: block; font-variant-numeric: tabular-nums }
+.synth-liste { display: grid; gap: 10px; max-height: 520px; overflow: auto; padding-right: 4px }
+.synth-item { border-top: 1px solid var(--line); padding-top: 10px; display: grid; gap: 6px }
+.synth-item .cle { font-weight: 650; font-size: 14px }
+.synth-item .comptes { font-size: 13px; color: var(--muted) }
+.synth-item ul { margin: 0; padding-left: 18px; font-size: 14px }
+.tag-ko { color: var(--ko); font-weight: 700 } .tag-ok { color: var(--ok); font-weight: 700 }
+#toast { position: fixed; left: 50%; bottom: calc(env(safe-area-inset-bottom, 0px) + 18px); transform: translateX(-50%); background: var(--fg); color: var(--bg); padding: 10px 16px; border-radius: 999px; font-size: 14px; font-weight: 600 }
+#copie-zone { width: 100%; min-height: 140px; font: 13px/1.4 ui-monospace, monospace; border-radius: 10px; border: 1px solid var(--line); background: var(--bg); color: var(--fg); padding: 10px }
+#etat.ok { background: var(--ok-bg); color: var(--ok) }
+.nom-row input#code { flex: 0 1 220px; text-transform: uppercase; letter-spacing: .12em; font-weight: 600 }
+.code-aide { font-size: 13px } .code-aide a { color: var(--accent) }
+#qui-texte { font-weight: 600; margin-right: auto }
+@media (max-width: 959px) { .mod-resume { display: none } }   /* la règle .mod-resume plus haut l’emportait sur celle de la barre mobile */
+@media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important } }
+</style>
+</head>
+<body>
+
+<div class="ruban" aria-hidden="true"></div>
+<div class="wrap">
+  <header class="top">
+    <div class="stack" style="gap:6px">
+      <span class="eyebrow">Fichly Formations · version de test</span>
+      <h1>Le TRS : votre avis, module par module</h1>
+      <p class="muted" id="resume-parcours">Mesurer ce que vos machines produisent vraiment, et trouver où agir.</p>
+    </div>
+    <div class="intro-card">
+      <div class="howto">
+        <div><b>1. Suivez le parcours</b>Cinq modules : une vidéo, un déclic (exercice interactif), des questions et le texte.</div>
+        <div><b>2. Donnez votre avis partout</b>Sous chaque élément : « C’est OK » ou « Pas bien », et un commentaire si besoin.</div>
+        <div><b>3. C’est enregistré à votre nom</b>Avec votre code testeur, vous pouvez vous arrêter et revenir plus tard, même sur un autre appareil. Le contenu est fictif, les personnages aussi.</div>
+      </div>
+      <form class="nom-row" id="code-form" autocomplete="off">
+        <label for="code" style="font-weight:600;font-size:14px">Votre code testeur</label>
+        <input id="code" type="text" maxlength="12" autocapitalize="characters" spellcheck="false" placeholder="8 caractères">
+        <button class="btn btn-main" type="submit">Valider</button>
+      </form>
+      <p class="muted code-aide" id="code-aide">C’est le code reçu par e-mail pour la bêta du mini-deck TRS. Pas encore de code, ou code perdu ? <a href="../">Ouvrez la page des fiches</a>.</p>
+      <div class="nom-row" id="qui" hidden><span id="qui-texte"></span><button class="btn" id="code-changer" type="button">Changer de code</button></div>
+      <p id="etat" role="status"></p>
+      <div class="row">
+        <button class="btn" id="copier-miennes" type="button">Copier mes remarques</button>
+        <span class="muted" style="font-size:13px" id="progression"></span>
+      </div>
+    </div>
+  </header>
+
+  <div class="layout">
+    <nav class="mods" aria-label="Modules" id="nav"></nav>
+    <main id="main" tabindex="-1"><p class="muted">Chargement du parcours…</p></main>
+  </div>
+</div>
+<div id="toast" hidden role="status"></div>
+
+<script>
+(function () {
+  'use strict';
+  var C = null;                         // contenu du parcours
+  var etat = { code: '', prenom: '', items: {} };   // mes remarques : items[cle] = { v: 'ok'|'ko', c: '...' }
+  var mode = 'local';                   // 'partage' (enregistré dans la base, rattaché au code) | 'local' (ce navigateur seulement)
+  var SB = {"url": "https://ewxjaphvlatzkwaihozi.supabase.co", "key": "sb_publishable_IDWUkiAA8WYaD_NxuXdQcw_T_TFSlSY"};                      // base de la bêta (adresse et clé publique), injectées par tools/site-elearning-trs.py
+  var CLE_LOCALE = 'beta-trs-elearning-avis', CLE_CODE = 'fichly-code-trs';   // CLE_CODE : la même que la page des fiches
+  var VERDICTS = [['ok', 'C’est OK'], ['ko', 'Pas bien']];
+  var AIDE = {
+    video: 'Son, rythme, longueur, images, sous-titres…',
+    texte: 'Une phrase pas claire, une erreur, trop long, un chiffre faux…',
+    declic: 'Bug, consigne pas claire, dessin illisible, trop facile ou trop dur…',
+    question: 'Question ambiguë, réponse contestable, explication pas claire…',
+    global: 'Ce que vous avez aimé, ce qui manque, ce qu’il faut changer en priorité…'
+  };
+  var PASTILLES = { 1: '#afbaef', 2: '#c3e0b4', 3: '#ffc5c1', 4: '#ffe79e', 5: '#b1dcfe' };
+  var JETON = { '#3c4399': 'bf', '#80ae66': 'v', '#ea7773': 'r', '#f3cb46': 'j', '#5ea6dd': 'bc' };
+
+  function $(s, c) { return (c || document).querySelector(s); }
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function toast(t) { var e = $('#toast'); e.textContent = t; e.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(function () { e.hidden = true; }, 2600); }
+  function ls(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } }
+
+  /* ---------- Libellés des éléments (clé -> texte lisible) ---------- */
+  function libelle(cle) {
+    var m;
+    if (cle === 'global') return 'Avis général';
+    if (cle === 'intro.video') return 'Vidéo de présentation';
+    if ((m = /^m(\d)\.(video|texte|declic)$/.exec(cle))) return 'Module ' + m[1] + ' · ' + { video: 'Vidéo', texte: 'Texte', declic: 'Déclic' }[m[2]];
+    if ((m = /^m(\d)\.q(\d+)$/.exec(cle))) return 'Module ' + m[1] + ' · Question ' + m[2];
+    if ((m = /^final\.q(\d+)$/.exec(cle))) return 'Test final · Question ' + m[1];
+    return cle;
+  }
+  function ordreCles() {
+    var o = ['intro.video'];
+    C.modules.forEach(function (m) { o.push('m' + m.n + '.video', 'm' + m.n + '.declic'); m.quiz.forEach(function (q, i) { o.push('m' + m.n + '.q' + (i + 1)); }); o.push('m' + m.n + '.texte'); });
+    C.final.forEach(function (q, i) { o.push('final.q' + (i + 1)); });
+    o.push('global');
+    return o;
+  }
+  function enonce(cle) {
+    var m;
+    if ((m = /^m(\d)\.q(\d+)$/.exec(cle))) return C.modules[m[1] - 1].quiz[m[2] - 1].prompt;
+    if ((m = /^final\.q(\d+)$/.exec(cle))) return C.final[m[1] - 1].prompt;
+    return '';
+  }
+
+  /* ---------- Encart « Votre avis » ---------- */
+  function avisHTML(cle, type, compact) {
+    var a = etat.items[cle] || {};
+    return '<div class="avis' + (compact ? ' compact' : '') + '" data-cle="' + cle + '">' +
+      '<div class="avis-tete"><span>Votre avis' + (type === 'global' ? '' : ' sur ' + esc(libelle(cle).replace(/^Module \d · /, '').toLowerCase())) + '</span>' +
+      VERDICTS.map(function (v) { return '<button type="button" class="verdict" data-v="' + v[0] + '" aria-pressed="' + (a.v === v[0]) + '">' + v[1] + '</button>'; }).join('') +
+      '</div><textarea id="c-' + cle.replace(/\./g, '-') + '" aria-label="Commentaire : ' + esc(libelle(cle)) + '" placeholder="' + esc(AIDE[type]) + '">' + esc(a.c || '') + '</textarea></div>';
+  }
+  document.addEventListener('click', function (ev) {
+    var b = ev.target.closest('.verdict'); if (!b) return;
+    var cle = b.closest('.avis').dataset.cle, it = etat.items[cle] || (etat.items[cle] = {});
+    it.v = it.v === b.dataset.v ? '' : b.dataset.v;
+    b.parentNode.querySelectorAll('.verdict').forEach(function (x) { x.setAttribute('aria-pressed', String(x.dataset.v === it.v)); });
+    if (!it.v && !it.c) delete etat.items[cle];
+    changer();
+  });
+  document.addEventListener('input', function (ev) {
+    var box = ev.target.closest('.avis'); if (!box || ev.target.tagName !== 'TEXTAREA') return;
+    var cle = box.dataset.cle, it = etat.items[cle] || (etat.items[cle] = {});
+    it.c = ev.target.value.slice(0, 3000);
+    if (!it.v && !it.c) delete etat.items[cle];
+    changer();
+  });
+
+  /* ---------- Enregistrement ---------- */
+  var enCours = false, encore = false, minuteur = null, relance = null;
+  function changer() { majCompteurs(); clearTimeout(minuteur); minuteur = setTimeout(sauver, 700); }
+  function propre() {
+    var items = {};
+    Object.keys(etat.items).forEach(function (k) { var it = etat.items[k]; if (it.v || (it.c && it.c.trim())) items[k] = { v: it.v || '', c: it.c || '' }; });
+    return { code: etat.code || '', items: items, maj: new Date().toISOString() };
+  }
+  function rpc(fn, args) {
+    return fetch(SB.url + '/rest/v1/rpc/' + fn, { method: 'POST', headers: { apikey: SB.key, 'Content-Type': 'application/json' }, body: JSON.stringify(args) })
+      .then(function (r) { return r.text().then(function (t) { var j = null; try { j = t ? JSON.parse(t) : null; } catch (e) { /* rien */ } if (!r.ok) throw new Error((j && j.message) || String(r.status)); return j; }); });
+  }
+  function sauver() {
+    ls(CLE_LOCALE, JSON.stringify(propre()));
+    if (mode !== 'partage') return;
+    if (enCours) { encore = true; return; }
+    enCours = true; clearTimeout(relance); afficherEtat('enregistrement');
+    rpc('elearning_enregistrer', { p_code: etat.code, p_items: propre().items }).then(function () {
+      afficherEtat('ok');
+    }, function (e) {
+      if (/code_inconnu/.test(e.message)) { deconnecter('inconnu'); return; }
+      afficherEtat('erreur'); relance = setTimeout(sauver, 15000);
+    }).then(function () { enCours = false; if (encore) { encore = false; sauver(); } });
+  }
+  function afficherEtat(s) {
+    var e = $('#etat');
+    e.className = s === 'ok' || s === 'connecte' ? 'ok' : s === 'enregistrement' || s === 'attente' ? '' : 'local';
+    e.textContent = {
+      sanscode: 'Entrez votre code testeur pour que vos remarques soient enregistrées à votre nom. Sans code, elles restent dans ce navigateur.',
+      attente: 'Vérification du code…',
+      connecte: 'C’est bien vous. Vos remarques seront enregistrées à votre nom au fur et à mesure.',
+      ok: 'Vos remarques sont enregistrées à votre nom. Rien d’autre à faire.',
+      enregistrement: 'Enregistrement…',
+      inconnu: 'Ce code n’est pas reconnu pour la bêta TRS. Vérifiez-le dans l’e-mail reçu à l’inscription. En attendant, vos remarques restent dans ce navigateur.',
+      horsligne: 'Impossible de joindre l’espace des remarques pour l’instant. Vos remarques restent dans ce navigateur : réessayez plus tard, ou copiez-les et envoyez-les par e-mail.',
+      erreur: 'Enregistrement impossible pour l’instant (connexion ?). Vos remarques restent dans ce navigateur ; nouvel essai dans quelques secondes.'
+    }[s];
+  }
+  function majCompteurs() {
+    var total = ordreCles().length, n = Object.keys(etat.items).filter(function (k) { var it = etat.items[k]; return it && (it.v || (it.c && it.c.trim())); }).length;
+    $('#progression').textContent = n + ' élément' + (n > 1 ? 's' : '') + ' commenté' + (n > 1 ? 's' : '') + ' sur ' + total;
+    document.querySelectorAll('[data-compte-mod]').forEach(function (e) {
+      var p = 'm' + e.dataset.compteMod + '.', c = Object.keys(etat.items).filter(function (k) { return k.indexOf(p) === 0; }).length;
+      e.textContent = c ? c + ' avis donné' + (c > 1 ? 's' : '') : 'Pas encore d’avis';
+    });
+  }
+
+  /* ---------- Texte des remarques (copie) ---------- */
+  function texteRemarques(nom, items) {
+    var l = ['Bêta-test « Le TRS », module e-learning : remarques de ' + (nom || 'un testeur'), ''];
+    ordreCles().forEach(function (k) {
+      var it = items[k]; if (!it || (!it.v && !(it.c || '').trim())) return;
+      var e = enonce(k);
+      l.push('• ' + libelle(k) + (e ? ' (« ' + e + ' »)' : '') + ' : ' + (it.v === 'ok' ? 'C’est OK' : it.v === 'ko' ? 'Pas bien' : 'Sans verdict') + ((it.c || '').trim() ? '\n  ' + it.c.trim().replace(/\n/g, '\n  ') : ''));
+    });
+    return l.join('\n');
+  }
+  function copier(t) {
+    var fini = function () { toast('Texte copié. Collez-le dans un e-mail ou une conversation.'); };
+    var secours = function () {
+      var z = $('#copie-zone');
+      if (!z) { z = document.createElement('textarea'); z.id = 'copie-zone'; z.readOnly = true; $('.intro-card').appendChild(z); }
+      z.value = t; z.focus(); z.select(); toast('Sélectionnez le texte ci-dessous et copiez-le.');
+    };
+    try { navigator.clipboard.writeText(t).then(fini, secours); } catch (e) { secours(); }
+  }
+  function auteur() { return etat.code ? (etat.prenom ? etat.prenom + ' (code ' + etat.code + ')' : 'code ' + etat.code) : ''; }
+  $('#copier-miennes').addEventListener('click', function () { copier(texteRemarques(auteur(), etat.items)); });
+
+  /* ---------- Rendu Markdown (titres, listes, encadrés, gras) ---------- */
+  function md(src) {
+    var out = [], liste = null;
+    function fermer() { if (liste) { out.push('</' + liste + '>'); liste = null; } }
+    function inl(s) { return esc(s).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>'); }
+    src.split('\n').forEach(function (l) {
+      var m;
+      if (!l.trim()) { fermer(); return; }
+      if ((m = /^##+ (.*)/.exec(l))) { fermer(); out.push('<h3>' + inl(m[1]) + '</h3>'); return; }
+      if ((m = /^[-*] (.*)/.exec(l))) { if (liste !== 'ul') { fermer(); out.push('<ul>'); liste = 'ul'; } out.push('<li>' + inl(m[1]) + '</li>'); return; }
+      if ((m = /^\d+\. (.*)/.exec(l))) { if (liste !== 'ol') { fermer(); out.push('<ol>'); liste = 'ol'; } out.push('<li>' + inl(m[1]) + '</li>'); return; }
+      if ((m = /^> ?(.*)/.exec(l))) { fermer(); out.push('<blockquote>' + inl(m[1]) + '</blockquote>'); return; }
+      fermer(); out.push('<p>' + inl(l) + '</p>');
+    });
+    fermer();
+    return out.join('');
+  }
+
+  /* ---------- Questions ---------- */
+  function questionHTML(q, cle, numero) {
+    var L = 'ABCDEF';
+    return '<div class="question" data-q="' + cle + '"><p class="enonce">' + numero + '. ' + esc(q.prompt) + '</p><div class="choix">' +
+      q.choices.map(function (c, i) { return '<button type="button" data-i="' + i + '"><span class="l">' + L[i] + '</span><span>' + esc(c) + '</span></button>'; }).join('') +
+      '</div><p class="explication" hidden></p>' + avisHTML(cle, 'question', true) + '</div>';
+  }
+  function questionDe(cle) { var m; if ((m = /^m(\d)\.q(\d+)$/.exec(cle))) return C.modules[m[1] - 1].quiz[m[2] - 1]; m = /^final\.q(\d+)$/.exec(cle); return C.final[m[1] - 1]; }
+  document.addEventListener('click', function (ev) {
+    var b = ev.target.closest('.choix button'); if (!b) return;
+    var box = b.closest('.question'), q = questionDe(box.dataset.q), i = Number(b.dataset.i), bon = i === q.answer;
+    box.querySelectorAll('.choix button').forEach(function (x) { x.disabled = true; if (Number(x.dataset.i) === q.answer) x.classList.add('bon'); });
+    if (!bon) b.classList.add('faux');
+    var ex = box.querySelector('.explication'); ex.hidden = false;
+    ex.innerHTML = (bon ? '<b class="ok">Bonne réponse.</b> ' : '<b class="ko">Ce n’est pas la bonne réponse.</b> ') + esc(q.explain || '');
+  });
+
+  /* ---------- Sous-titres : fichiers .vtt servis en texte, convertis en piste ---------- */
+  var pistes = {};
+  function sousTitres() {
+    document.querySelectorAll('video[data-vtt]').forEach(function (v) {
+      var src = v.dataset.vtt;
+      (pistes[src] || (pistes[src] = fetch(src).then(function (r) { if (!r.ok) throw 0; return r.text(); }).then(function (t) {
+        return URL.createObjectURL(new Blob([t], { type: 'text/vtt' }));
+      }))).then(function (url) {
+        if (v.querySelector('track')) return;
+        var tr = document.createElement('track'); tr.kind = 'subtitles'; tr.srclang = 'fr'; tr.label = 'Français'; tr.src = url; tr.default = true;
+        v.appendChild(tr);
+      }, function () { /* pas de sous-titres */ });
+    });
+  }
+
+  /* ---------- Déclics (moteur de la plateforme) ---------- */
+  var chargement = null, demonter = null;
+  function script(src) { return new Promise(function (ok, ko) { var s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = function () { ko(new Error(src)); }; document.head.appendChild(s); }); }
+  function moteur() {
+    if (!chargement) chargement = script('d/wb1h.js').then(function () { return script('d/communs/scene.js'); }).then(function () {
+      return Promise.all([1, 2, 3, 4, 5].map(function (n) { return script('d/le-trs/ch' + n + '.js'); }));
+    });
+    return chargement;
+  }
+  function monterDeclic(m) {
+    var zone = $('#declic-zone'), statut = $('#declic-statut');
+    moteur().then(function () {
+      if (!zone.isConnected) return;
+      var def = window.WB1H && window.WB1H.declic(m.n);
+      if (!def) { zone.textContent = 'Le déclic n’a pas pu être chargé.'; return; }
+      $('#declic-titre').textContent = def.titre || 'Le déclic';
+      $('#declic-consigne').textContent = def.consigne || '';
+      var coul = C.couleurs[m.n], j = JETON[coul] || 'bf';
+      var f = j === 'bf' ? ['bf', 'bf-m', 'bf-c'] : [j + 'f', j + 'm', j + 'c'];
+      zone.setAttribute('style', '--module:var(--' + f[0] + ');--on-module:var(--' + f[0] + '-on);--module-m:var(--' + f[1] + ');--module-c:var(--' + f[2] + ')');
+      demonter = window.WB1H.monter(m.n, zone, { chapitre: { n: m.n, titre: m.titre, couleur: coul }, onDone: function (r) {
+        statut.textContent = r && r.total ? 'Déclic terminé : ' + r.score + ' sur ' + r.total + ' du premier coup.' : 'Déclic terminé.';
+      } });
+    }).catch(function () { zone.textContent = 'Le déclic n’a pas pu être chargé. Rechargez la page.'; });
+  }
+
+  /* ---------- Navigation et rendu des modules ---------- */
+  var vue = { mod: 1, onglet: 'video' };
+  function nav() {
+    var h = C.modules.map(function (m) {
+      return '<a href="#module-' + m.n + '" data-mod="' + m.n + '"><span class="pastille" style="background:' + PASTILLES[m.n] + '">' + m.n + '</span>' +
+        '<span class="mod-titre">' + esc(m.titre) + '</span><span class="mod-resume">' + esc(m.resume) + '</span><span class="mod-compte" data-compte-mod="' + m.n + '"></span></a>';
+    }).join('');
+    h += '<a href="#test-final" data-mod="final"><span class="pastille" style="background:#e7caee">✓</span><span class="mod-titre">Test final</span><span class="mod-resume">Les ' + C.final.length + ' questions du test, pour vérifier chacune.</span></a>';
+    h += '<a href="#avis-general" data-mod="global"><span class="pastille" style="background:#e3e0e0">★</span><span class="mod-titre">Avis général</span><span class="mod-resume">Votre impression d’ensemble sur le parcours.</span></a>';
+    $('#nav').innerHTML = h;
+  }
+  function rendre() {
+    if (demonter) { try { demonter(); } catch (e) { /* rien */ } demonter = null; }
+    document.querySelectorAll('#nav a').forEach(function (a) { a.setAttribute('aria-current', String(a.dataset.mod === String(vue.mod))); });
+    var main = $('#main');
+    if (vue.mod === 'final') {
+      var h = '<div class="final-head"><span class="eyebrow">Test final</span><h2>Les questions du test final</h2><p class="muted">Sur la plateforme, l’apprenant en tire 10 au hasard et doit obtenir 70 %. Ici, toutes les questions sont affichées pour que vous puissiez les vérifier.</p></div><div class="panneau">', g = 0;
+      C.final.forEach(function (q, i) {
+        if (q.chapter !== g) { g = q.chapter; h += '<p class="groupe-titre">Module ' + g + ' · ' + esc(C.modules[g - 1].titre) + '</p>'; }
+        h += questionHTML(q, 'final.q' + (i + 1), i + 1);
+      });
+      main.innerHTML = h + '</div>';
+      return;
+    }
+    if (vue.mod === 'global') {
+      main.innerHTML = '<div class="final-head"><span class="eyebrow">Pour finir</span><h2>Votre avis général</h2><p class="muted">Le parcours vous a-t-il appris quelque chose ? Le referiez-vous faire à vos équipes ? Qu’est-ce qui vous a gêné ?</p></div>' +
+        '<div class="panneau">' + avisHTML('global', 'global') + '<div class="intro-card"><p>Merci pour votre aide. ' + (mode === 'partage' ? 'Vos remarques sont enregistrées à votre nom au fur et à mesure : rien d’autre à faire.' : 'Vos remarques restent dans ce navigateur : entrez votre code testeur en haut de la page, ou copiez-les et envoyez le texte par e-mail.') + '</p><div class="row"><button type="button" class="btn ' + (mode === 'partage' ? '' : 'btn-main') + '" id="copier-fin">Copier mes remarques</button></div></div></div>';
+      $('#copier-fin').addEventListener('click', function () { copier(texteRemarques(auteur(), etat.items)); });
+      return;
+    }
+    var m = C.modules[vue.mod - 1], num = String(m.n).padStart(2, '0');
+    var onglets = [['video', 'Vidéo'], ['declic', 'Déclic'], ['questions', 'Questions', m.quiz.length], ['texte', 'Texte']];
+    var h2 = '<div class="module-head"><span class="eyebrow">Module ' + m.n + ' sur ' + C.modules.length + ' · ' + m.minutes + ' min</span><h2>' + esc(m.titre) + '</h2><p class="muted">' + esc(m.resume) + '</p></div>' +
+      '<div class="onglets" role="tablist">' + onglets.map(function (o) { return '<button type="button" role="tab" data-onglet="' + o[0] + '" aria-selected="' + (vue.onglet === o[0]) + '">' + o[1] + (o[2] ? '<span class="n">' + o[2] + '</span>' : '') + '</button>'; }).join('') + '</div><div class="panneau" role="tabpanel">';
+    if (vue.onglet === 'video') {
+      h2 += (m.n === 1 ? '<details class="intro-card"><summary style="cursor:pointer;font-weight:650">Vidéo de présentation du parcours (1 min)</summary><video controls preload="none" poster="v/intro.jpg" src="v/intro.mp4" data-vtt="v/intro.vtt.txt"></video>' + avisHTML('intro.video', 'video') + '</details>' : '') +
+        '<video controls preload="metadata" poster="v/module-' + num + '.jpg" src="v/module-' + num + '.mp4" data-vtt="v/module-' + num + '.vtt.txt"></video>' +
+        avisHTML('m' + m.n + '.video', 'video');
+    } else if (vue.onglet === 'declic') {
+      h2 += '<div class="declic-tete"><span class="eyebrow">Déclic</span><h3 id="declic-titre">Le déclic</h3><p class="muted" id="declic-consigne"></p></div>' +
+        '<div class="declic-boite"><div id="declic-zone" class="wb-declic declic-ch' + m.n + '" tabindex="-1">Chargement du déclic…</div></div>' +
+        '<p class="muted" id="declic-statut" aria-live="polite" style="font-size:14px"></p>' + avisHTML('m' + m.n + '.declic', 'declic');
+    } else if (vue.onglet === 'questions') {
+      h2 += '<p class="muted" style="font-size:14px">Les questions de fin de module. Répondez, lisez la correction, puis dites-nous si la question tient la route.</p>' +
+        m.quiz.map(function (q, i) { return questionHTML(q, 'm' + m.n + '.q' + (i + 1), i + 1); }).join('');
+    } else {
+      h2 += '<article class="texte">' + md(m.texte) + '</article>' + avisHTML('m' + m.n + '.texte', 'texte');
+    }
+    main.innerHTML = h2 + '</div>';
+    main.querySelectorAll('[data-onglet]').forEach(function (b) { b.addEventListener('click', function () { vue.onglet = b.dataset.onglet; rendre(); }); });
+    if (vue.onglet === 'declic') monterDeclic(m);
+    sousTitres();
+  }
+  function lireHash() {
+    if (!C) return;                     // parcours pas encore chargé : le chargement appellera lireHash()
+    var h = location.hash.slice(1), m = /^module-([1-5])$/.exec(h);
+    vue.mod = m ? Number(m[1]) : h === 'test-final' ? 'final' : h === 'avis-general' ? 'global' : vue.mod;
+    if (m || h === 'test-final' || h === 'avis-general') vue.onglet = 'video';
+    rendre();
+  }
+  window.addEventListener('hashchange', function () { lireHash(); var mn = $('#main'); if (mn) mn.scrollIntoView({ block: 'start' }); });
+
+  /* ---------- Code testeur : identifie l'auteur des remarques ---------- */
+  var CODE_RE = /^[A-Z0-9]{8}$/;
+  function normCode(v) { return String(v || '').toUpperCase().replace(/[^A-Z0-9]/g, ''); }
+  function hydrater(items) {
+    Object.keys(items || {}).forEach(function (k) { var x = items[k] || {}; if (x.v || (x.c || '').trim()) etat.items[k] = { v: x.v || '', c: x.c || '' }; });
+  }
+  function afficherQui() {
+    var connu = mode === 'partage';
+    $('#code-form').hidden = connu; $('#code-aide').hidden = connu; $('#qui').hidden = !connu;
+    $('#qui-texte').textContent = connu ? (etat.prenom ? etat.prenom + ' · ' : '') + 'code ' + etat.code : '';
+  }
+  function reafficher() { rendre(); majCompteurs(); afficherQui(); }
+  function connecter(code, auto) {
+    code = normCode(code);
+    if (!CODE_RE.test(code)) { afficherEtat('inconnu'); return; }
+    afficherEtat('attente');
+    rpc('elearning_lire', { p_code: code }).then(function (r) {
+      var local = null;
+      try { local = JSON.parse(ls(CLE_LOCALE) || 'null'); } catch (e) { /* rien */ }
+      var miennes = local && (!local.code || local.code === code) ? local.items : null;   // remarques saisies ici sans code, ou avec ce code
+      etat = { code: code, prenom: (r && r.prenom) || '', items: {} };
+      hydrater(r && r.items); hydrater(miennes);                                     // ce navigateur l'emporte : c'est la saisie la plus récente
+      ls(CLE_CODE, code); mode = 'partage'; afficherEtat('connecte'); reafficher();
+      if (miennes && Object.keys(miennes).length) sauver(); else ls(CLE_LOCALE, JSON.stringify(propre()));
+    }, function (e) {
+      if (/code_inconnu/.test(e.message)) { if (auto) { ls(CLE_CODE, ''); afficherEtat('sanscode'); } else afficherEtat('inconnu'); }
+      else afficherEtat('horsligne');
+      afficherQui();
+    });
+  }
+  function deconnecter(raison) {
+    clearTimeout(relance); clearTimeout(minuteur);
+    mode = 'local'; etat = { code: '', prenom: '', items: {} };
+    ls(CLE_CODE, ''); ls(CLE_LOCALE, JSON.stringify(propre()));
+    $('#code').value = ''; afficherEtat(raison || 'sanscode'); reafficher();
+  }
+  $('#code-form').addEventListener('submit', function (ev) { ev.preventDefault(); connecter($('#code').value, false); });
+  $('#code-changer').addEventListener('click', function () { deconnecter('sanscode'); $('#code').focus(); });
+
+  /* ---------- Démarrage ---------- */
+  try { var x = JSON.parse(ls(CLE_LOCALE) || 'null'); if (x) { etat.code = x.code || ''; hydrater(x.items); } } catch (e) { /* rien */ }
+  afficherEtat('sanscode'); afficherQui();
+  fetch('contenu.json').then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (c) {
+    C = c;
+    $('#resume-parcours').textContent = C.resume;
+    nav(); lireHash(); majCompteurs();
+    var code = normCode(ls(CLE_CODE)) || etat.code;
+    if (CODE_RE.test(code)) { $('#code').value = code; connecter(code, true); }
+  }).catch(function () { $('#main').innerHTML = '<p>Le parcours n’a pas pu être chargé. Rechargez la page.</p>'; });
+})();
+</script>
+</body>
+</html>

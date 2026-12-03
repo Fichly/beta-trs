@@ -1,0 +1,245 @@
+WEBVTT
+
+1
+00:00:00.660 --> 00:00:02.780
+Bienvenue dans ce dernier module.
+
+2
+00:00:02.780 --> 00:00:05.580
+Un mois plus tard,
+le TRS de la presse P deux,
+
+3
+00:00:05.580 --> 00:00:08.580
+la voisine,
+affiche quatre-vingt-quinze pour cent.
+
+4
+00:00:08.580 --> 00:00:13.760
+Quatre-vingt-quinze ! Claire
+est intriguée. Thomas, lui, est méfiant.
+
+5
+00:00:13.760 --> 00:00:18.740
+Un TRS aussi haut, c’est rare… et c’est
+souvent le signe d’une donnée qui cloche.
+
+6
+00:00:20.020 --> 00:00:24.560
+Thomas regarde de près.
+Et il trouve les pièges classiques du TRS.
+
+7
+00:00:24.560 --> 00:00:27.580
+Premier piège : un temps de cycle gonflé.
+
+8
+00:00:27.580 --> 00:00:30.400
+Si l’on prend dix secondes
+par pièce au lieu de six,
+
+9
+00:00:30.400 --> 00:00:32.460
+la machine paraît toujours rapide.
+
+10
+00:00:32.460 --> 00:00:34.880
+La performance grimpe… sur le papier.
+
+11
+00:00:35.180 --> 00:00:38.660
+Deuxième piège :
+des arrêts « exclus » du calcul.
+
+12
+00:00:38.660 --> 00:00:42.660
+Les changements de série, les attentes
+de matière, le manque de personnel :
+
+13
+00:00:42.660 --> 00:00:47.100
+on les retire du temps requis,
+et le TRS remonte comme par magie.
+
+14
+00:00:47.100 --> 00:00:50.560
+Troisième piège :
+les micro-arrêts jamais notés.
+
+15
+00:00:50.560 --> 00:00:55.360
+Quelques secondes chacun, des centaines
+par jour : ils disparaissent des chiffres.
+
+16
+00:00:55.360 --> 00:01:00.680
+Et le dernier piège, le plus grave :
+utiliser le TRS pour juger les personnes.
+
+17
+00:01:00.680 --> 00:01:04.380
+Dès qu’un chiffre sert à sanctionner,
+il finit par être arrangé.
+
+18
+00:01:05.660 --> 00:01:07.340
+Ces pièges ont un point commun :
+
+19
+00:01:07.340 --> 00:01:10.600
+on embellit le chiffre,
+au lieu d’améliorer la machine.
+
+20
+00:01:10.600 --> 00:01:13.340
+Et une perte cachée ne se réduit jamais.
+
+21
+00:01:13.340 --> 00:01:15.980
+Alors l’équipe se fixe
+quelques règles simples.
+
+22
+00:01:15.980 --> 00:01:19.880
+Un temps de cycle de référence,
+écrit, le même pour tous.
+
+23
+00:01:19.880 --> 00:01:23.400
+Tous les arrêts comptés, même ceux
+qui ne dépendent pas de l’atelier.
+
+24
+00:01:23.400 --> 00:01:26.400
+Des définitions identiques
+d’une machine à l’autre.
+
+25
+00:01:26.400 --> 00:01:31.180
+Et surtout, une promesse :
+le TRS sert à trouver où agir.
+
+26
+00:01:31.180 --> 00:01:32.980
+Jamais à chercher un coupable.
+
+27
+00:01:34.040 --> 00:01:38.460
+Pour des données fiables, rien de tel
+que la feuille d’arrêts, remplie au poste.
+
+28
+00:01:38.460 --> 00:01:43.700
+Chaque arrêt est noté au moment où
+il arrive : l’heure, la durée, la cause.
+
+29
+00:01:43.700 --> 00:01:47.180
+Jules, le régleur,
+la remplit à chaque changement de série.
+
+30
+00:01:47.180 --> 00:01:49.320
+Les opérateurs, à chaque panne.
+
+31
+00:01:49.320 --> 00:01:52.000
+Au bout d’une semaine,
+Thomas range les pertes de la presse
+
+32
+00:01:52.000 --> 00:01:55.660
+P quatre dans un Pareto,
+de la plus grande à la plus petite.
+
+33
+00:01:55.660 --> 00:01:59.520
+La première barre écrase toutes
+les autres : le changement de série.
+
+34
+00:01:59.520 --> 00:02:00.840
+Deux heures par poste.
+
+35
+00:02:02.020 --> 00:02:06.120
+À chaque grande perte, sa méthode.
+Pour les pannes : la maintenance.
+
+36
+00:02:06.120 --> 00:02:08.919
+Pour les pièces mauvaises :
+la résolution de problème.
+
+37
+00:02:08.919 --> 00:02:12.160
+Pour un poste où l’on cherche
+ses outils : les cinq S.
+
+38
+00:02:12.160 --> 00:02:17.700
+Et pour le changement de série, une
+méthode dédiée : le SMED. Jules est prêt.
+
+39
+00:02:17.700 --> 00:02:21.240
+L’objectif : passer de deux heures…
+à vingt minutes.
+
+40
+00:02:21.240 --> 00:02:24.100
+Puis on suit le TRS dans le temps,
+chaque semaine,
+
+41
+00:02:24.100 --> 00:02:27.160
+pour vérifier que les actions paient…
+et que le gain tient.
+
+42
+00:02:28.580 --> 00:02:29.800
+Retenons l’essentiel.
+
+43
+00:02:29.800 --> 00:02:33.320
+Un TRS trop beau cache
+souvent une donnée arrangée :
+
+44
+00:02:33.320 --> 00:02:37.860
+temps de cycle gonflé,
+arrêts exclus, micro-arrêts oubliés.
+
+45
+00:02:37.860 --> 00:02:42.480
+Des données fiables viennent du terrain :
+la feuille d’arrêts, remplie au poste.
+
+46
+00:02:42.480 --> 00:02:45.560
+Et le Pareto des pertes
+montre où agir en premier.
+
+47
+00:02:46.600 --> 00:02:49.580
+Vous avez terminé les cinq modules.
+Bravo !
+
+48
+00:02:49.580 --> 00:02:52.140
+Place au test final : dix questions,
+
+49
+00:02:52.140 --> 00:02:55.780
+pour valider ce que vous avez appris…
+et obtenir votre attestation.
+
+50
+00:02:56.100 --> 00:02:59.140
+Et pour réduire le changement
+de série de la presse P quatre,
+
+51
+00:02:59.140 --> 00:03:01.960
+rendez-vous dans la formation SMED.
+

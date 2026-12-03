@@ -1,0 +1,253 @@
+WEBVTT
+
+1
+00:00:00.660 --> 00:00:02.880
+Bienvenue dans ce deuxième module.
+
+2
+00:00:02.880 --> 00:00:04.460
+Sur un poste de huit heures,
+
+3
+00:00:04.460 --> 00:00:07.980
+la presse P quatre ne produit
+qu’environ cinq heures de bonnes pièces.
+
+4
+00:00:07.980 --> 00:00:09.660
+Mais où passe le reste ?
+
+5
+00:00:09.660 --> 00:00:13.080
+Pour le savoir, Thomas va
+décomposer le temps de la presse.
+
+6
+00:00:13.080 --> 00:00:15.760
+Marche après marche,
+comme un escalier qui descend.
+
+7
+00:00:17.140 --> 00:00:20.500
+Tout en haut, le temps total :
+vingt-quatre heures.
+
+8
+00:00:20.500 --> 00:00:23.880
+La journée entière,
+que la presse soit utilisée ou non.
+
+9
+00:00:24.200 --> 00:00:26.920
+Première marche : le temps d’ouverture.
+
+10
+00:00:26.920 --> 00:00:29.840
+L’atelier n’ouvre qu’un poste,
+de huit heures et demie.
+
+11
+00:00:29.840 --> 00:00:32.360
+Le reste de la journée,
+la presse est éteinte.
+
+12
+00:00:32.920 --> 00:00:35.380
+Deuxième marche : le temps requis.
+
+13
+00:00:35.380 --> 00:00:39.020
+On retire les arrêts prévus à l’avance,
+comme la pause d’une demi-heure.
+
+14
+00:00:39.020 --> 00:00:43.340
+Il reste huit heures : le temps où
+l’on demande à la presse de produire.
+
+15
+00:00:43.340 --> 00:00:46.460
+C’est sur ce temps requis
+que l’on calcule le TRS.
+
+16
+00:00:46.460 --> 00:00:49.060
+Tout ce que l’on perd en dessous,
+ce sont des pertes.
+
+17
+00:00:49.920 --> 00:00:53.180
+Troisième marche :
+le temps de fonctionnement brut.
+
+18
+00:00:53.180 --> 00:00:55.680
+On retire les arrêts :
+le changement de série,
+
+19
+00:00:55.680 --> 00:00:59.180
+deux heures, et les pannes
+et les réglages, une demi-heure.
+
+20
+00:00:59.180 --> 00:01:00.880
+Il reste cinq heures et demie.
+
+21
+00:01:01.420 --> 00:01:04.739
+Quatrième marche :
+le temps de fonctionnement net.
+
+22
+00:01:04.739 --> 00:01:07.660
+On retire les écarts de cadence :
+la presse tourne,
+
+23
+00:01:07.660 --> 00:01:09.400
+mais moins vite qu’elle ne le devrait.
+
+24
+00:01:10.000 --> 00:01:13.320
+Cinquième et dernière marche :
+le temps utile.
+
+25
+00:01:13.320 --> 00:01:16.340
+On retire le temps passé
+à fabriquer des pièces mauvaises.
+
+26
+00:01:16.340 --> 00:01:20.820
+Il reste environ cinq heures. C’est le
+seul temps qui a vraiment servi le client.
+
+27
+00:01:22.020 --> 00:01:23.760
+Chaque marche a ses pertes.
+
+28
+00:01:23.760 --> 00:01:27.380
+On les regroupe en six grandes familles :
+les six grandes pertes.
+
+29
+00:01:27.800 --> 00:01:31.180
+Côté arrêts, deux pertes. Un : les pannes.
+
+30
+00:01:31.480 --> 00:01:34.180
+Deux : les changements
+de série et les réglages.
+
+31
+00:01:34.520 --> 00:01:36.680
+Côté vitesse, deux pertes.
+
+32
+00:01:36.680 --> 00:01:38.460
+Trois : les micro-arrêts,
+
+33
+00:01:38.460 --> 00:01:41.320
+ces petits arrêts de quelques
+secondes qu’on ne note jamais.
+
+34
+00:01:41.680 --> 00:01:43.440
+Quatre : les ralentissements,
+
+35
+00:01:43.440 --> 00:01:46.320
+quand la machine tourne
+en dessous de sa cadence normale.
+
+36
+00:01:46.680 --> 00:01:51.820
+Côté qualité, deux pertes. Cinq :
+les pièces mauvaises et les retouches.
+
+37
+00:01:51.820 --> 00:01:55.260
+Six : les pertes au démarrage,
+ces premières pièces ratées,
+
+38
+00:01:55.260 --> 00:01:56.980
+le temps que tout se stabilise.
+
+39
+00:01:58.140 --> 00:02:01.560
+Ces trois groupes correspondent
+aux trois facteurs du TRS.
+
+40
+00:02:01.560 --> 00:02:06.600
+Les arrêts font baisser la disponibilité.
+La vitesse fait baisser la performance.
+
+41
+00:02:06.600 --> 00:02:08.860
+Et les défauts font baisser la qualité.
+
+42
+00:02:09.180 --> 00:02:10.300
+Pour la presse P quatre,
+
+43
+00:02:10.300 --> 00:02:13.900
+la plus grosse marche est évidente :
+le changement de série.
+
+44
+00:02:13.900 --> 00:02:15.760
+Deux heures, à lui seul.
+
+45
+00:02:15.760 --> 00:02:18.580
+Claire, la cheffe d’équipe,
+n’en revient pas.
+
+46
+00:02:18.580 --> 00:02:22.380
+Jules, le régleur, lui,
+n’est pas surpris : il le vit chaque jour.
+
+47
+00:02:23.440 --> 00:02:24.720
+Retenons l’essentiel.
+
+48
+00:02:24.720 --> 00:02:29.060
+Du temps total au temps utile,
+chaque marche retire une partie du temps.
+
+49
+00:02:29.460 --> 00:02:32.420
+Le TRS se calcule sur le temps requis :
+
+50
+00:02:32.420 --> 00:02:35.140
+le temps où l’on demande
+à la machine de produire.
+
+51
+00:02:35.140 --> 00:02:38.160
+Et les six grandes pertes
+se rangent en trois groupes :
+
+52
+00:02:38.160 --> 00:02:41.020
+les arrêts, la vitesse, la qualité.
+
+53
+00:02:42.120 --> 00:02:45.020
+Dans le prochain module :
+on passe au calcul.
+
+54
+00:02:45.020 --> 00:02:49.080
+Deux méthodes, pas à pas…
+pour trouver le même résultat.
+

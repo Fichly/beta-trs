@@ -1,0 +1,249 @@
+WEBVTT
+
+1
+00:00:00.640 --> 00:00:04.280
+Bienvenue dans ce troisième module.
+Place au calcul.
+
+2
+00:00:04.280 --> 00:00:08.040
+Rassurez-vous : il n’y a
+que des multiplications et des divisions.
+
+3
+00:00:08.040 --> 00:00:10.520
+Et deux méthodes,
+qui donnent le même résultat.
+
+4
+00:00:12.320 --> 00:00:16.420
+Thomas commence par la méthode simple.
+Elle ne demande que trois chiffres.
+
+5
+00:00:16.420 --> 00:00:20.660
+Le temps requis : huit heures,
+soit quatre cent quatre-vingts minutes.
+
+6
+00:00:20.660 --> 00:00:24.220
+Le nombre de pièces bonnes :
+deux mille neuf cent soixante-quinze.
+
+7
+00:00:24.220 --> 00:00:26.340
+Et le temps de cycle de référence :
+
+8
+00:00:26.340 --> 00:00:29.680
+le temps qu’il faut, en théorie,
+pour faire une pièce.
+
+9
+00:00:29.680 --> 00:00:31.340
+Ici, six secondes.
+
+10
+00:00:31.700 --> 00:00:34.500
+On multiplie les pièces
+bonnes par le temps de cycle :
+
+11
+00:00:34.500 --> 00:00:38.860
+on obtient le temps utile, environ deux
+cent quatre-vingt-dix-sept minutes.
+
+12
+00:00:38.860 --> 00:00:41.560
+C’est le temps qu’il aurait fallu
+pour faire ces bonnes pièces,
+
+13
+00:00:41.560 --> 00:00:43.120
+sans aucune perte.
+
+14
+00:00:43.120 --> 00:00:45.620
+Puis on divise par le temps requis.
+
+15
+00:00:45.620 --> 00:00:47.000
+Deux cent quatre-vingt-dix-sept,
+
+16
+00:00:47.000 --> 00:00:51.240
+divisé par quatre cent quatre-vingts :
+environ soixante-deux pour cent.
+
+17
+00:00:51.240 --> 00:00:52.840
+Voilà le TRS.
+
+18
+00:00:54.440 --> 00:00:59.100
+La méthode simple donne le résultat. Mais
+elle ne dit pas où se cachent les pertes.
+
+19
+00:00:59.100 --> 00:01:03.040
+Pour ça, il y a la deuxième méthode :
+celle des trois facteurs.
+
+20
+00:01:03.480 --> 00:01:06.140
+Premier facteur : la disponibilité.
+
+21
+00:01:06.140 --> 00:01:09.260
+Le temps de fonctionnement,
+divisé par le temps requis.
+
+22
+00:01:09.260 --> 00:01:12.020
+Trois cent trente minutes
+sur quatre cent quatre-vingts :
+
+23
+00:01:12.020 --> 00:01:14.420
+soixante-huit virgule
+soixante-quinze pour cent.
+
+24
+00:01:14.940 --> 00:01:17.500
+Deuxième facteur : la performance.
+
+25
+00:01:17.500 --> 00:01:18.920
+Ce que la presse a produit,
+
+26
+00:01:18.920 --> 00:01:21.980
+comparé à ce qu’elle aurait dû
+produire pendant qu’elle tournait.
+
+27
+00:01:21.980 --> 00:01:23.400
+Trois mille trente-six pièces,
+
+28
+00:01:23.400 --> 00:01:26.840
+au lieu d’environ trois mille trois
+cents : quatre-vingt-douze pour cent.
+
+29
+00:01:27.260 --> 00:01:32.480
+Troisième facteur : la qualité. Les pièces
+bonnes, divisées par les pièces produites.
+
+30
+00:01:32.480 --> 00:01:35.480
+Deux mille neuf cent soixante-quinze
+sur trois mille trente-six :
+
+31
+00:01:35.480 --> 00:01:36.960
+quatre-vingt-dix-huit pour cent.
+
+32
+00:01:38.340 --> 00:01:40.940
+Il ne reste qu’à multiplier
+les trois facteurs.
+
+33
+00:01:40.940 --> 00:01:42.980
+Soixante-huit virgule soixante-quinze,
+
+34
+00:01:42.980 --> 00:01:46.400
+fois quatre-vingt-douze,
+fois quatre-vingt-dix-huit pour cent.
+
+35
+00:01:46.400 --> 00:01:49.340
+Résultat :
+environ soixante-deux pour cent.
+
+36
+00:01:49.340 --> 00:01:51.920
+Exactement le même que la méthode simple.
+
+37
+00:01:51.920 --> 00:01:55.940
+Et maintenant, on voit tout de suite
+où agir. La qualité est bonne.
+
+38
+00:01:55.940 --> 00:01:57.860
+La performance est correcte.
+
+39
+00:01:57.860 --> 00:02:02.280
+Mais la disponibilité s’effondre :
+c’est elle qui tire le TRS vers le bas.
+
+40
+00:02:03.560 --> 00:02:07.800
+Alors, quelle méthode choisir ?
+Les deux, car elles se complètent.
+
+41
+00:02:07.800 --> 00:02:12.820
+La méthode simple sert à vérifier : elle
+part de ce qui est sûr, les pièces bonnes.
+
+42
+00:02:12.820 --> 00:02:15.380
+La méthode des trois
+facteurs sert à comprendre :
+
+43
+00:02:15.380 --> 00:02:18.320
+elle montre quelle famille
+de pertes pèse le plus.
+
+44
+00:02:18.320 --> 00:02:21.780
+Un conseil : si les deux méthodes
+ne donnent pas le même résultat,
+
+45
+00:02:21.780 --> 00:02:23.380
+c’est qu’une donnée est fausse.
+
+46
+00:02:23.380 --> 00:02:27.520
+Un temps de cycle mal choisi,
+un arrêt oublié. Il faut chercher.
+
+47
+00:02:29.500 --> 00:02:31.040
+Retenons l’essentiel.
+
+48
+00:02:31.040 --> 00:02:36.480
+Méthode simple : pièces bonnes fois temps
+de cycle, divisé par le temps requis.
+
+49
+00:02:36.480 --> 00:02:39.400
+Méthode des trois facteurs :
+disponibilité,
+
+50
+00:02:39.400 --> 00:02:41.800
+fois performance, fois qualité.
+
+51
+00:02:41.800 --> 00:02:45.560
+Même résultat. Et les trois facteurs
+montrent où agir en premier.
+
+52
+00:02:47.060 --> 00:02:52.240
+Dans le prochain module :
+le TRS a deux cousins, le TRG et le TRE.
+
+53
+00:02:52.680 --> 00:02:55.760
+Que mesurent-ils, et à quoi servent-ils ?
+
