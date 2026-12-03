@@ -212,6 +212,7 @@ aside.notes{background:var(--panel);border-left:1px solid var(--line);display:gr
 .gate .lost input{flex:1;min-width:180px}
 @media (max-width:820px){.notes-f{position:static;box-shadow:none}}   /* enregistrement automatique : rien à garder collé en bas */
 @media (max-width:820px){.avis textarea,.gate input[type=text],.gate input[type=email]{font-size:16px}}   /* Safari iOS zoome sur un champ de moins de 16 px */
+@media (max-width:820px){.who{flex-wrap:wrap;row-gap:2px}}   /* barre du haut : passe à la ligne sur téléphone (débordait déjà avant le lien e-learning) */
 </style>
 </head>
 <body>
@@ -223,7 +224,7 @@ aside.notes{background:var(--panel);border-left:1px solid var(--line);display:gr
     <button type="button" data-deck="trs" aria-pressed="false">TRS</button>
   </div>
   <button type="button" class="helpbtn" id="help" hidden>Mode d’emploi</button>
-  <div class="who" id="who" hidden><span class="chunk" id="hello"></span><span class="chunk">· code <b id="whoCode"></b></span><a id="pdfLink" class="pdfl chunk" target="_blank" rel="noopener">Télécharger les fiches (PDF)</a><button type="button" id="finBtn" class="chunk" aria-pressed="false">J’ai terminé</button><button type="button" id="logout" class="chunk">Se déconnecter</button><span id="finInfo" class="finInfo" role="status"></span></div>
+  <div class="who" id="who" hidden><span class="chunk" id="hello"></span><span class="chunk">· code <b id="whoCode"></b></span><a id="pdfLink" class="pdfl chunk" target="_blank" rel="noopener">Télécharger les fiches (PDF)</a><a class="pdfl chunk" href="elearning/">Module e-learning</a><button type="button" id="finBtn" class="chunk" aria-pressed="false">J’ai terminé</button><button type="button" id="logout" class="chunk">Se déconnecter</button><span id="finInfo" class="finInfo" role="status"></span></div>
   <div class="progress" hidden><span id="count"></span><div class="bar" aria-hidden="true"><i id="barfill"></i></div></div>
 </header>
 <aside class="cards">
@@ -239,6 +240,7 @@ aside.notes{background:var(--panel);border-left:1px solid var(--line);display:gr
         <li>Annotez ce qui vous gêne ou vous plaît : <b>Note</b> (touchez ou cliquez l’endroit), <b>Entourer</b>, <b>Flèche</b> ou <b>Crayon</b> (faites glisser le doigt ou la souris), puis écrivez votre commentaire.</li>
         <li>Chaque commentaire est <b>enregistré automatiquement</b>. Revenez quand vous voulez, sur n’importe quel appareil, avec votre code personnel.</li>
         <li>Les fiches sont aussi téléchargeables en PDF (lien en haut de page), pour vous seul·e : voir le <a href="contrat-beta-trs.html" target="_blank" rel="noopener">contrat de bêta-test</a>.</li>
+        <li>En complément, facultatif : le <a href="elearning/"><b>module e-learning</b></a> (environ une heure). Même code, et vos avis s’enregistrent aussi à votre nom.</li>
         <li>La bêta se termine le <b>mercredi 23 décembre 2026</b>. Quand vous avez terminé, cliquez sur « J’ai terminé » en haut de page : vous ne recevrez plus de rappels par e-mail.</li>
       </ol>
       <div class="codebox" id="codebox" hidden>Votre code personnel : <b id="codeShow"></b><button type="button" class="btn" id="codeCopy">Copier</button><span>Notez-le : il vous permet de revenir à vos commentaires, sur n’importe quel appareil.</span></div>
